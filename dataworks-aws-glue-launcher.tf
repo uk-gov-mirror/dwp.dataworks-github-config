@@ -60,3 +60,21 @@ resource "github_actions_secret" "dataworks_aws_glue_launcher_terraform_version"
   secret_name     = "TERRAFORM_VERSION"
   plaintext_value = var.terraform_12_version
 }
+
+resource "github_actions_secret" "dataworks_aws_glue_launcher_github_email" {
+  repository      = github_repository.dataworks_aws_glue_launcher.name
+  secret_name     = "CI_GITHUB_EMAIL"
+  plaintext_value = var.github_email
+}
+
+resource "github_actions_secret" "dataworks_aws_glue_launcher_github_username" {
+  repository      = github_repository.dataworks_aws_glue_launcher.name
+  secret_name     = "CI_GITHUB_USERNAME"
+  plaintext_value = var.github_username
+}
+
+resource "github_actions_secret" "dataworks_aws_glue_launcher_github_token" {
+  repository      = github_repository.dataworks_aws_glue_launcher.name
+  secret_name     = "CI_GITHUB_TOKEN"
+  plaintext_value = var.github_token
+}
