@@ -1,3 +1,7 @@
+locals {
+  dataworks_athena_reconciliation_launcher_pipeline_name = "athena-reconciliation-launcher"
+}
+
 resource "github_repository" "dataworks_athena_reconciliation_launcher" {
   name             = "dataworks-athena-reconciliation-launcher"
   description      = "A Lambda which triggers from AWS Glue success events and kicks off required AWS Batch jobs."
@@ -54,6 +58,25 @@ resource "null_resource" "dataworks_athena_reconciliation_launcher" {
     command = "./initial-commit.sh ${github_repository.dataworks_athena_reconciliation_launcher.name} '${github_repository.dataworks_athena_reconciliation_launcher.description}' ${github_repository.dataworks_athena_reconciliation_launcher.template.0.repository}"
   }
 }
+
+resource "github_repository_webhook" "dataworks_athena_reconciliation_launcher" {
+  repository = github_repository.dataworks_athena_reconciliation_launcher.name
+  events     = ["push"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_athena_reconciliation_launcher_pipeline_name}/resources/${github_repository.dataworks_athena_reconciliation_launcher.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
+
+resource "github_repository_webhook" "dataworks_athena_reconciliation_launcher_pr" {
+  repository = github_repository.dataworks_athena_reconciliation_launcher.name
+  events     = ["pull_request"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_athena_reconciliation_launcher_pipeline_name}/resources/${github_repository.dataworks_athena_reconciliation_launcher.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
 
 resource "github_actions_secret" "dataworks_athena_reconciliation_launcher_terraform_version" {
   repository      = github_repository.dataworks_athena_reconciliation_launcher.name
