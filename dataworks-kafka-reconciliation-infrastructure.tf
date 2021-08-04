@@ -1,5 +1,5 @@
 locals {
-  dataworks_kafka_reconciliation_infrastructure_pipeline_name = "kafka_reconciliation_infrastructure"
+  dataworks_kafka_reconciliation_infrastructure_pipeline_name = "kafka-reconciliation-infrastructure"
 }
 
 resource "github_repository" "dataworks_kafka_reconciliation_infrastructure" {
