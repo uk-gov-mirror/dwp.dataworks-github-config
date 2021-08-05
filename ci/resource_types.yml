@@ -4,3 +4,10 @@ resource_types:
     source:
       repository: teliaoss/github-pr-resource
       tag: latest
+
+  - name: registry-image-resource
+    type: docker-image
+    source:
+      repository: dwpdigital/registry-image-resource
+      tag: latest
+      

@@ -4,6 +4,7 @@ jobs:
       - get: dataworks-github-config-pr
         trigger: true
         version: every
+      - get: terraform-ecr
       - put: dataworks-github-config-pr
         params:
           path: dataworks-github-config-pr
@@ -11,15 +12,11 @@ jobs:
       - .: (( inject meta.plan.terraform-bootstrap ))
         input_mapping:
           dataworks-github-config: dataworks-github-config-pr
+
       - task: terraform-plan
+        image: terraform-ecr
         config:
           platform: linux
-          image_resource:
-            type: docker-image
-            source:
-              repository: hashicorp/terraform
-              version: ((dataworks.terraform_13_version))
-              tag: ((dataworks.terraform_13_version))
           run:
             path: sh
             args:

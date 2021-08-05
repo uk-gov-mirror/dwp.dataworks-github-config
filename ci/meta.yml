@@ -28,14 +28,9 @@ meta:
         AWS_SECRETS_ROLE: arn:aws:iam::((aws_account.management)):role/ci
     terraform-apply:
       task: terraform-apply
+      image: terraform-ecr
       config:
         platform: linux
-        image_resource:
-          type: docker-image
-          source:
-            repository: hashicorp/terraform
-            version: ((dataworks.terraform_13_version))
-            tag: ((dataworks.terraform_13_version))
         run:
           path: sh
           args:
@@ -68,14 +63,9 @@ meta:
         GIT_EMAIL: ((dataworks.concourse_github_email))
     terraform-plan:
       task: terraform-plan
+      image: terraform-ecr
       config:
         platform: linux
-        image_resource:
-          type: docker-image
-          source:
-            repository: hashicorp/terraform
-            version: ((dataworks.terraform_13_version))
-            tag: ((dataworks.terraform_13_version))
         run:
           path: sh
           args:

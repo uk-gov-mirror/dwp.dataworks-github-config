@@ -25,3 +25,11 @@ resources:
       repository: dwp/dataworks-github-config
     check_every: 720h
     webhook_token: ((dataworks.concourse_github_webhook_token))
+
+  - name: terraform-ecr
+    type: registry-image-resource
+    source:
+      repository: terraform
+      tag: ((dataworks.terraform_13_version))
+      aws_region: ((dataworks.aws_region))
+      aws_role_arn: arn:aws:iam::((dataworks.aws_management_acc)):role/ci
