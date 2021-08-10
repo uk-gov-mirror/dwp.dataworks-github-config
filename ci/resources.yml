@@ -6,7 +6,7 @@ resources:
       uri: https://github.com/dwp/dataworks-github-config.git
     webhook_token: ((dataworks.concourse_github_webhook_token))
     check_every: 720h
-  
+
   - name: dataworks-github-config-update-pipeline
     type: git
     source:
@@ -26,7 +26,7 @@ resources:
     check_every: 720h
     webhook_token: ((dataworks.concourse_github_webhook_token))
 
-  - name: terraform-ecr
+  - name: terraform
     type: registry-image-resource
     source:
       repository: terraform

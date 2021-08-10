@@ -28,7 +28,7 @@ meta:
         AWS_SECRETS_ROLE: arn:aws:iam::((aws_account.management)):role/ci
     terraform-apply:
       task: terraform-apply
-      image: terraform-ecr
+      image: terraform
       config:
         platform: linux
         run:
@@ -63,7 +63,7 @@ meta:
         GIT_EMAIL: ((dataworks.concourse_github_email))
     terraform-plan:
       task: terraform-plan
-      image: terraform-ecr
+      image: terraform
       config:
         platform: linux
         run:
