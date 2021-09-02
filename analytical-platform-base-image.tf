@@ -104,7 +104,7 @@ resource "github_actions_secret" "analytical_platform_base_image_secret_access_k
   plaintext_value = var.gha_ecr.secret_access_key
 }
 
-resource "github_actions_secret" "analytical_platform_base_image_secret_session_token" {
+resource "github_actions_secret" "analytical_platform_base_image_session_token" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "ACTIONS_SESSION_TOKEN"
   plaintext_value = var.gha_ecr.session_token
