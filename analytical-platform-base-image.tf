@@ -110,25 +110,25 @@ resource "github_actions_secret" "analytical_platform_base_image_session_token" 
   plaintext_value = var.gha_ecr.session_token
 }
 
-resource "github_actions_secret" "aws_role_mgmt_dev" {
+resource "github_actions_secret" "analytical_platform_base_image_aws_role_mgmt_dev" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "AWS_GHA_ROLE_MGMT_DEV"
   plaintext_value = "arn:aws:iam::${local.account["management-dev"]}:role/gha_ecr"
 }
 
-resource "github_actions_secret" "aws_role_mgmt" {
+resource "github_actions_secret" "analytical_platform_base_image_aws_role_mgmt" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "AWS_GHA_ROLE_MGMT"
   plaintext_value = "arn:aws:iam::${local.account["management"]}:role/gha_ecr"
 }
 
-resource "github_actions_secret" "aws_acc_mgmt_dev" {
+resource "github_actions_secret" "analytical_platform_base_image_aws_acc_mgmt_dev" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "AWS_GHA_ACC_MGMT_DEV"
   plaintext_value = "${local.account["management-dev"]}"
 }
 
-resource "github_actions_secret" "aws_acc_mgmt" {
+resource "github_actions_secret" "analytical_platform_base_image_aws_acc_mgmt" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "AWS_GHA_ACC_MGMT"
   plaintext_value = "${local.account["management"]}"
