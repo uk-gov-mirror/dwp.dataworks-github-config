@@ -73,3 +73,13 @@ variable "gha_aws_concourse" {
   })
   description = "AWS access key and secret for GitHub Actions aws-concourse deployment"
 }
+
+variable "gha_ecr" {
+  type = object({
+    access_key_id     = string
+    secret_access_key = string
+    session_token     = string
+  })
+  description = "AWS access key, secret and session for GitHub Actions docker building deployment"
+}
+

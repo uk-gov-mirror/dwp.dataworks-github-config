@@ -91,3 +91,45 @@ resource "github_actions_secret" "analytical_platform_base_image_github_token" {
   secret_name     = "CI_GITHUB_TOKEN"
   plaintext_value = var.github_token
 }
+
+resource "github_actions_secret" "aws_concourse_access_key_id" {
+  repository      = github_repository.analytical_platform_base_image.name
+  secret_name     = "ACTIONS_ACCESS_KEY_ID"
+  plaintext_value = var.gha_ecr.access_key_id
+}
+
+resource "github_actions_secret" "aws_concourse_secret_access_key" {
+  repository      = github_repository.analytical_platform_base_image.name
+  secret_name     = "ACTIONS_SECRET_ACCESS_KEY"
+  plaintext_value = var.gha_ecr.secret_access_key
+}
+
+resource "github_actions_secret" "aws_concourse_secret_session_token" {
+  repository      = github_repository.analytical_platform_base_image.name
+  secret_name     = "ACTIONS_SESSION_TOKEN"
+  plaintext_value = var.gha_ecr.session_token
+}
+
+resource "github_actions_secret" "aws_role_mgmt_dev" {
+  repository      = github_repository.analytical_platform_base_image.name
+  secret_name     = "AWS_GHA_ROLE_MGMT_DEV"
+  plaintext_value = "arn:aws:iam::${local.account["management-dev"]}:role/gha_ecr"
+}
+
+resource "github_actions_secret" "aws_role_mgmt" {
+  repository      = github_repository.analytical_platform_base_image.name
+  secret_name     = "AWS_GHA_ROLE_MGMT"
+  plaintext_value = "arn:aws:iam::${local.account["management"]}:role/gha_ecr"
+}
+
+resource "github_actions_secret" "aws_acc_mgmt_dev" {
+  repository      = github_repository.analytical_platform_base_image.name
+  secret_name     = "AWS_GHA_ACC_MGMT_DEV"
+  plaintext_value = "${local.account["management-dev"]}"
+}
+
+resource "github_actions_secret" "aws_acc_mgmt" {
+  repository      = github_repository.analytical_platform_base_image.name
+  secret_name     = "AWS_GHA_ACC_MGMT"
+  plaintext_value = "${local.account["management"]}"
+}
