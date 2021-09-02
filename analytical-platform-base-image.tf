@@ -1,7 +1,7 @@
 resource "github_repository" "analytical_platform_base_image" {
-  name             = "analytical-platform-base-image"
-  description      = "Base Image for AP"
-  auto_init        = false
+  name        = "analytical-platform-base-image"
+  description = "Base Image for AP"
+  auto_init   = false
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
@@ -13,7 +13,7 @@ resource "github_repository" "analytical_platform_base_image" {
   }
 
   template {
-    owner = var.github_organization
+    owner      = var.github_organization
     repository = "dataworks-repo-template-docker"
   }
 }
@@ -30,7 +30,7 @@ resource "github_branch_protection" "analytical_platform_base_image_master" {
   enforce_admins = false
 
   required_status_checks {
-    strict = true
+    strict   = true
     contexts = ["docker-build-and-scan"]
   }
 

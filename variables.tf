@@ -81,5 +81,10 @@ variable "gha_ecr" {
     session_token     = string
   })
   description = "AWS access key, secret and session for GitHub Actions docker building deployment"
+  default = {
+    access_key_id     = ""
+    secret_access_key = ""
+    session_token     = ""
+  }
 }
 
