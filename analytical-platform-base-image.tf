@@ -92,19 +92,19 @@ resource "github_actions_secret" "analytical_platform_base_image_github_token" {
   plaintext_value = var.github_token
 }
 
-resource "github_actions_secret" "aws_concourse_access_key_id" {
+resource "github_actions_secret" "analytical_platform_base_image_access_key_id" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "ACTIONS_ACCESS_KEY_ID"
   plaintext_value = var.gha_ecr.access_key_id
 }
 
-resource "github_actions_secret" "aws_concourse_secret_access_key" {
+resource "github_actions_secret" "analytical_platform_base_image_secret_access_key" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "ACTIONS_SECRET_ACCESS_KEY"
   plaintext_value = var.gha_ecr.secret_access_key
 }
 
-resource "github_actions_secret" "aws_concourse_secret_session_token" {
+resource "github_actions_secret" "analytical_platform_base_image_secret_session_token" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "ACTIONS_SESSION_TOKEN"
   plaintext_value = var.gha_ecr.session_token
