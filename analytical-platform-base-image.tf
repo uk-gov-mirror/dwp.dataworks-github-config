@@ -125,11 +125,11 @@ resource "github_actions_secret" "analytical_platform_base_image_aws_role_mgmt" 
 resource "github_actions_secret" "analytical_platform_base_image_aws_acc_mgmt_dev" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "AWS_GHA_ACC_MGMT_DEV"
-  plaintext_value = "${local.account["management-dev"]}"
+  plaintext_value = local.account["management-dev"]
 }
 
 resource "github_actions_secret" "analytical_platform_base_image_aws_acc_mgmt" {
   repository      = github_repository.analytical_platform_base_image.name
   secret_name     = "AWS_GHA_ACC_MGMT"
-  plaintext_value = "${local.account["management"]}"
+  plaintext_value = local.account["management"]
 }
