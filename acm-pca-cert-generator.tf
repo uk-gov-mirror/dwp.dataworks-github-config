@@ -4,13 +4,22 @@ resource "github_repository" "acm-pca-cert-generator" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
   lifecycle {
     prevent_destroy = true
   }
+}
+
+resource "github_branch" "master" {
+  repository = github_repository.acm-pca-cert-generator.name
+  branch     = "master"
+}
+
+resource "github_branch_default" "default"{
+  repository = github_repository.acm-pca-cert-generator.name
+  branch     = github_branch.master.branch
 }
 
 resource "github_team_repository" "acm-pca-cert-generator-dataworks" {
