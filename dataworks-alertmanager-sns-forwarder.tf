@@ -25,8 +25,8 @@ resource "github_team_repository" "dataworks_alertmanager_sns_forwarder_datawork
 }
 
 resource "github_branch_protection" "dataworks_alertmanager_sns_forwarder_master" {
-  branch         = github_repository.dataworks_alertmanager_sns_forwarder.default_branch
-  repository     = github_repository.dataworks_alertmanager_sns_forwarder.name
+  pattern        = github_repository.dataworks_alertmanager_sns_forwarder.default_branch
+  repository_id  = github_repository.dataworks_alertmanager_sns_forwarder.name
   enforce_admins = true
 
   required_status_checks {

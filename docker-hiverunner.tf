@@ -25,8 +25,8 @@ resource "github_team_repository" "docker_hiverunner_dataworks" {
 }
 
 resource "github_branch_protection" "docker_hiverunner_master" {
-  branch         = github_repository.docker_hiverunner.default_branch
-  repository     = github_repository.docker_hiverunner.name
+  pattern        = github_repository.docker_hiverunner.default_branch
+  repository_id  = github_repository.docker_hiverunner.name
   enforce_admins = true
 
   required_status_checks {

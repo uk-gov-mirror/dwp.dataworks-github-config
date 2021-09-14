@@ -24,8 +24,8 @@ resource "github_team_repository" "docker_awscli_dataworks" {
 }
 
 resource "github_branch_protection" "docker_awscli_master" {
-  branch         = github_repository.docker_awscli.default_branch
-  repository     = github_repository.docker_awscli.name
+  pattern        = github_repository.docker_awscli.default_branch
+  repository_id  = github_repository.docker_awscli.name
   enforce_admins = true
 
   required_status_checks {

@@ -20,8 +20,8 @@ resource "github_team_repository" "terraform_aws_dataworks_common_dataworks" {
 }
 
 resource "github_branch_protection" "terraform_aws_dataworks_common_master" {
-  branch         = github_repository.terraform_aws_dataworks_common.default_branch
-  repository     = github_repository.terraform_aws_dataworks_common.name
+  pattern        = github_repository.terraform_aws_dataworks_common.default_branch
+  repository_id  = github_repository.terraform_aws_dataworks_common.name
   enforce_admins = true
 
   required_status_checks {

@@ -29,8 +29,8 @@ resource "github_team_repository" "dataworks_aws_s3_object_tagger_dataworks" {
 }
 
 resource "github_branch_protection" "dataworks_aws_s3_object_tagger_master" {
-  branch         = github_repository.dataworks_aws_s3_object_tagger.default_branch
-  repository     = github_repository.dataworks_aws_s3_object_tagger.name
+  pattern        = github_repository.dataworks_aws_s3_object_tagger.default_branch
+  repository_id  = github_repository.dataworks_aws_s3_object_tagger.name
   enforce_admins = true
 
   required_status_checks {

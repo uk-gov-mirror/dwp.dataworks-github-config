@@ -4,7 +4,7 @@ resource "github_repository" "aws-sns-to-ses-mailer" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = concat(local.common_topics, local.aws_topics)
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "aws-sns-to-ses-mailer-dataworks" {
 }
 
 resource "github_branch_protection" "aws-sns-to-ses-mailer-master" {
-  branch         = github_repository.aws-sns-to-ses-mailer.default_branch
-  repository     = github_repository.aws-sns-to-ses-mailer.name
+  pattern        = github_repository.aws-sns-to-ses-mailer.default_branch
+  repository_id  = github_repository.aws-sns-to-ses-mailer.name
   enforce_admins = true
 
   required_status_checks {

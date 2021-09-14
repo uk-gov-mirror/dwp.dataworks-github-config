@@ -5,7 +5,7 @@ resource "github_repository" "docker-jq-curl" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -21,8 +21,8 @@ resource "github_team_repository" "docker-jq-curl-dataworks" {
 }
 
 resource "github_branch_protection" "docker-jq-curl-master" {
-  branch         = github_repository.docker-jq-curl.default_branch
-  repository     = github_repository.docker-jq-curl.name
+  pattern        = github_repository.docker-jq-curl.default_branch
+  repository_id  = github_repository.docker-jq-curl.name
   enforce_admins = true
 
   required_status_checks {

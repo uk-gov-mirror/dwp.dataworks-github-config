@@ -25,8 +25,8 @@ resource "github_team_repository" "ucfs_claimant_api_replayer_dataworks" {
 }
 
 resource "github_branch_protection" "ucfs_claimant_api_replayer_master" {
-  branch         = github_repository.ucfs_claimant_api_replayer.default_branch
-  repository     = github_repository.ucfs_claimant_api_replayer.name
+  pattern        = github_repository.ucfs_claimant_api_replayer.default_branch
+  repository_id  = github_repository.ucfs_claimant_api_replayer.name
   enforce_admins = true
 
   required_status_checks {

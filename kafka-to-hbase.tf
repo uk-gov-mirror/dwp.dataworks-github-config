@@ -4,7 +4,7 @@ resource "github_repository" "kafka-to-hbase" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "kafka-to-hbase-dataworks" {
 }
 
 resource "github_branch_protection" "kafka-to-hbase-master" {
-  branch         = github_repository.kafka-to-hbase.default_branch
-  repository     = github_repository.kafka-to-hbase.name
+  pattern        = github_repository.kafka-to-hbase.default_branch
+  repository_id  = github_repository.kafka-to-hbase.name
   enforce_admins = true
 
   required_status_checks {

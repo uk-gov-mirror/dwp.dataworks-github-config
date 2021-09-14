@@ -1,7 +1,7 @@
 resource "github_repository" "dataworks_athena_reconciliation_launcher" {
-  name             = "dataworks-athena-reconciliation-launcher"
-  description      = "A Lambda which triggers from AWS Glue success events and kicks off required AWS Batch jobs."
-  auto_init        = false
+  name        = "dataworks-athena-reconciliation-launcher"
+  description = "A Lambda which triggers from AWS Glue success events and kicks off required AWS Batch jobs."
+  auto_init   = false
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
@@ -13,7 +13,7 @@ resource "github_repository" "dataworks_athena_reconciliation_launcher" {
   }
 
   template {
-    owner = var.github_organization
+    owner      = var.github_organization
     repository = "dataworks-repo-template"
   }
 }
@@ -25,8 +25,8 @@ resource "github_team_repository" "dataworks_athena_reconciliation_launcher_data
 }
 
 resource "github_branch_protection" "dataworks_athena_reconciliation_launcher_master" {
-  branch         = github_repository.dataworks_athena_reconciliation_launcher.default_branch
-  repository     = github_repository.dataworks_athena_reconciliation_launcher.name
+  pattern        = github_repository.dataworks_athena_reconciliation_launcher.default_branch
+  repository_id  = github_repository.dataworks_athena_reconciliation_launcher.name
   enforce_admins = false
 
   required_status_checks {

@@ -4,7 +4,7 @@ resource "github_repository" "docker-aws-openssl" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "docker-aws-openssl-dataworks" {
 }
 
 resource "github_branch_protection" "docker-aws-openssl-master" {
-  branch         = github_repository.docker-aws-openssl.default_branch
-  repository     = github_repository.docker-aws-openssl.name
+  pattern        = github_repository.docker-aws-openssl.default_branch
+  repository_id  = github_repository.docker-aws-openssl.name
   enforce_admins = true
 
   required_status_checks {

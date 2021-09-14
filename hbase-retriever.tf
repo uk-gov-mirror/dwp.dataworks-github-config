@@ -4,7 +4,7 @@ resource "github_repository" "hbase-retriever" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "hbase-retriever-dataworks" {
 }
 
 resource "github_branch_protection" "hbase-retriever-master" {
-  branch         = github_repository.hbase-retriever.default_branch
-  repository     = github_repository.hbase-retriever.name
+  pattern        = github_repository.hbase-retriever.default_branch
+  repository_id  = github_repository.hbase-retriever.name
   enforce_admins = true
 
   required_status_checks {

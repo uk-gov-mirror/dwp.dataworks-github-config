@@ -25,8 +25,8 @@ resource "github_team_repository" "aws_azkaban_dataworks" {
 }
 
 resource "github_branch_protection" "aws_azkaban_master" {
-  branch         = github_repository.aws_azkaban.default_branch
-  repository     = github_repository.aws_azkaban.name
+  pattern        = github_repository.aws_azkaban.default_branch
+  repository_id  = github_repository.aws_azkaban.name
   enforce_admins = true
 
   required_status_checks {

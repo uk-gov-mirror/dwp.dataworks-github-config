@@ -4,7 +4,7 @@ resource "github_repository" "github-repo-config-examples" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "github-repo-config-examples-dataworks" {
 }
 
 resource "github_branch_protection" "github-repo-config-examples-master" {
-  branch         = github_repository.github-repo-config-examples.default_branch
-  repository     = github_repository.github-repo-config-examples.name
+  pattern        = github_repository.github-repo-config-examples.default_branch
+  repository_id  = github_repository.github-repo-config-examples.name
   enforce_admins = true
 
   required_status_checks {

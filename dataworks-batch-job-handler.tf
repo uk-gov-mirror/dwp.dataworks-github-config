@@ -25,8 +25,8 @@ resource "github_team_repository" "dataworks_batch_job_handler_dataworks" {
 }
 
 resource "github_branch_protection" "dataworks_batch_job_handler_master" {
-  branch         = github_repository.dataworks_batch_job_handler.default_branch
-  repository     = github_repository.dataworks_batch_job_handler.name
+  pattern        = github_repository.dataworks_batch_job_handler.default_branch
+  repository_id  = github_repository.dataworks_batch_job_handler.name
   enforce_admins = true
 
   required_status_checks {

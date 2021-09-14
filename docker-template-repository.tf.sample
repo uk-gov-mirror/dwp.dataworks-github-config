@@ -25,8 +25,8 @@ resource "github_team_repository" "example_dataworks" {
 }
 
 resource "github_branch_protection" "example_master" {
-  branch         = github_repository.example.default_branch
-  repository     = github_repository.example.name
+  pattern         = github_repository.example.default_branch
+  repository_id     = github_repository.example.name
   enforce_admins = false
 
   required_status_checks {

@@ -4,7 +4,7 @@ resource "github_repository" "hbase-to-mongo-export" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "hbase-to-mongo-export-dataworks" {
 }
 
 resource "github_branch_protection" "hbase-to-mongo-export-master" {
-  branch         = github_repository.hbase-to-mongo-export.default_branch
-  repository     = github_repository.hbase-to-mongo-export.name
+  pattern        = github_repository.hbase-to-mongo-export.default_branch
+  repository_id  = github_repository.hbase-to-mongo-export.name
   enforce_admins = true
 
   required_status_checks {

@@ -4,7 +4,7 @@ resource "github_repository" "mock-nifi" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "mock-nifi-dataworks" {
 }
 
 resource "github_branch_protection" "mock-nifi-master" {
-  branch         = github_repository.mock-nifi.default_branch
-  repository     = github_repository.mock-nifi.name
+  pattern        = github_repository.mock-nifi.default_branch
+  repository_id  = github_repository.mock-nifi.name
   enforce_admins = true
 
   required_status_checks {

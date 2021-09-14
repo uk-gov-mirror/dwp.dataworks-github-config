@@ -4,7 +4,7 @@ resource "github_repository" "terraform-aws-vpc" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = concat(local.common_topics, local.aws_topics)
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "terraform-aws-vpc-dataworks" {
 }
 
 resource "github_branch_protection" "terraform-aws-vpc-master" {
-  branch         = github_repository.terraform-aws-vpc.default_branch
-  repository     = github_repository.terraform-aws-vpc.name
+  pattern        = github_repository.terraform-aws-vpc.default_branch
+  repository_id  = github_repository.terraform-aws-vpc.name
   enforce_admins = true
 
   required_status_checks {

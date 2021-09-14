@@ -5,7 +5,7 @@ resource "github_repository" "aws-analytical-dataset-generation" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = concat(local.common_topics, local.aws_topics)
 
@@ -21,8 +21,8 @@ resource "github_team_repository" "aws-analytical-dataset-generation_dataworks" 
 }
 
 resource "github_branch_protection" "aws-analytical-dataset-generation_master" {
-  branch         = github_repository.aws-analytical-dataset-generation.default_branch
-  repository     = github_repository.aws-analytical-dataset-generation.name
+  pattern        = github_repository.aws-analytical-dataset-generation.default_branch
+  repository_id  = github_repository.aws-analytical-dataset-generation.name
   enforce_admins = true
 
   required_status_checks {

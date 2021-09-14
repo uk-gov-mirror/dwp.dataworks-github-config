@@ -1,7 +1,7 @@
 resource "github_repository" "dataworks_aws_glue_launcher" {
-  name             = "dataworks-aws-glue-launcher"
-  description      = "A Lambda which prepares and starts AWS Glue jobs once dependencies are met."
-  auto_init        = false
+  name        = "dataworks-aws-glue-launcher"
+  description = "A Lambda which prepares and starts AWS Glue jobs once dependencies are met."
+  auto_init   = false
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
@@ -13,7 +13,7 @@ resource "github_repository" "dataworks_aws_glue_launcher" {
   }
 
   template {
-    owner = var.github_organization
+    owner      = var.github_organization
     repository = "dataworks-repo-template"
   }
 }
@@ -25,8 +25,8 @@ resource "github_team_repository" "dataworks_aws_glue_launcher_dataworks" {
 }
 
 resource "github_branch_protection" "dataworks_aws_glue_launcher_master" {
-  branch         = github_repository.dataworks_aws_glue_launcher.default_branch
-  repository     = github_repository.dataworks_aws_glue_launcher.name
+  pattern        = github_repository.dataworks_aws_glue_launcher.default_branch
+  repository_id  = github_repository.dataworks_aws_glue_launcher.name
   enforce_admins = false
 
   required_status_checks {

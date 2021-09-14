@@ -4,7 +4,7 @@ resource "github_repository" "docker-ruby-rspec-aws-sdk" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "docker-ruby-rspec-aws-sdk-dataworks" {
 }
 
 resource "github_branch_protection" "docker-ruby-rspec-aws-sdk-master" {
-  branch         = github_repository.docker-ruby-rspec-aws-sdk.default_branch
-  repository     = github_repository.docker-ruby-rspec-aws-sdk.name
+  pattern        = github_repository.docker-ruby-rspec-aws-sdk.default_branch
+  repository_id  = github_repository.docker-ruby-rspec-aws-sdk.name
   enforce_admins = true
 
   required_status_checks {

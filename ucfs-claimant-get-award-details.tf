@@ -5,7 +5,7 @@ resource "github_repository" "ucfs-claimant-get-award-details" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -21,8 +21,8 @@ resource "github_team_repository" "ucfs-claimant-get-award-details_dataworks" {
 }
 
 resource "github_branch_protection" "ucfs-claimant-get-award-details_master" {
-  branch         = github_repository.ucfs-claimant-get-award-details.default_branch
-  repository     = github_repository.ucfs-claimant-get-award-details.name
+  pattern        = github_repository.ucfs-claimant-get-award-details.default_branch
+  repository_id  = github_repository.ucfs-claimant-get-award-details.name
   enforce_admins = true
 
   required_status_checks {

@@ -20,8 +20,8 @@ resource "github_team_repository" "manage-mysql-user-dataworks" {
 }
 
 resource "github_branch_protection" "manage-mysql-user-master" {
-  branch         = github_repository.manage-mysql-user.default_branch
-  repository     = github_repository.manage-mysql-user.name
+  pattern        = github_repository.manage-mysql-user.default_branch
+  repository_id  = github_repository.manage-mysql-user.name
   enforce_admins = true
 
   required_status_checks {

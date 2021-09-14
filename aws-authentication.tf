@@ -4,7 +4,7 @@ resource "github_repository" "aws-authentication" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
   auto_init              = true
@@ -21,8 +21,8 @@ resource "github_team_repository" "aws-authentication-dataworks" {
 }
 
 resource "github_branch_protection" "aws-authentication-master" {
-  branch         = github_repository.aws-authentication.default_branch
-  repository     = github_repository.aws-authentication.name
+  pattern        = github_repository.aws-authentication.default_branch
+  repository_id  = github_repository.aws-authentication.name
   enforce_admins = true
 
   required_status_checks {

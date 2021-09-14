@@ -25,8 +25,8 @@ resource "github_team_repository" "docker_alertmanager_dataworks" {
 }
 
 resource "github_branch_protection" "docker_alertmanager_master" {
-  branch         = github_repository.docker_alertmanager.default_branch
-  repository     = github_repository.docker_alertmanager.name
+  pattern        = github_repository.docker_alertmanager.default_branch
+  repository_id  = github_repository.docker_alertmanager.name
   enforce_admins = true
 
   required_status_checks {

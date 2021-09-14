@@ -19,8 +19,8 @@ resource "github_team_repository" "docker-jupyterhub-dataworks" {
 }
 
 resource "github_branch_protection" "docker-jupyterhub-master" {
-  branch         = github_repository.docker-jupyterhub.default_branch
-  repository     = github_repository.docker-jupyterhub.name
+  pattern        = github_repository.docker-jupyterhub.default_branch
+  repository_id  = github_repository.docker-jupyterhub.name
   enforce_admins = true
 
   required_status_checks {

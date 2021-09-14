@@ -25,8 +25,8 @@ resource "github_team_repository" "dataworks_internet_ingress_dataworks" {
 }
 
 resource "github_branch_protection" "dataworks_internet_ingress_master" {
-  branch         = github_repository.dataworks_internet_ingress.default_branch
-  repository     = github_repository.dataworks_internet_ingress.name
+  pattern        = github_repository.dataworks_internet_ingress.default_branch
+  repository_id  = github_repository.dataworks_internet_ingress.name
   enforce_admins = true
 
   required_status_checks {

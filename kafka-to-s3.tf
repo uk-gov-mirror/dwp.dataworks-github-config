@@ -20,8 +20,8 @@ resource "github_team_repository" "kafka-to-s3-dataworks" {
 }
 
 resource "github_branch_protection" "kafka-to-s3-master" {
-  branch         = github_repository.kafka-to-s3.default_branch
-  repository     = github_repository.kafka-to-s3.name
+  pattern        = github_repository.kafka-to-s3.default_branch
+  repository_id  = github_repository.kafka-to-s3.name
   enforce_admins = true
 
   required_status_checks {

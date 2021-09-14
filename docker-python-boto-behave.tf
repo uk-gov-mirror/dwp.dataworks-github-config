@@ -4,7 +4,7 @@ resource "github_repository" "docker-python-boto-behave" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "docker-python-boto-behave-dataworks" {
 }
 
 resource "github_branch_protection" "docker-python-boto-behave-master" {
-  branch         = github_repository.docker-python-boto-behave.default_branch
-  repository     = github_repository.docker-python-boto-behave.name
+  pattern        = github_repository.docker-python-boto-behave.default_branch
+  repository_id  = github_repository.docker-python-boto-behave.name
   enforce_admins = true
 
   required_status_checks {

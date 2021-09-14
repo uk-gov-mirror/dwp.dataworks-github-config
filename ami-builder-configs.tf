@@ -14,7 +14,7 @@ resource "github_repository" "ami-builder-configs" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -30,8 +30,8 @@ resource "github_team_repository" "ami-builder-configs-dataworks" {
 }
 
 resource "github_branch_protection" "ami-builder-configs-master" {
-  branch         = github_repository.ami-builder-configs.default_branch
-  repository     = github_repository.ami-builder-configs.name
+  pattern        = github_repository.ami-builder-configs.default_branch
+  repository_id  = github_repository.ami-builder-configs.name
   enforce_admins = false
 
   required_status_checks {

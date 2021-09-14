@@ -1,7 +1,7 @@
 resource "github_repository" "fly" {
-  name             = "fly"
-  description      = "Container image with Concourse Fly and AWS CLI"
-  auto_init        = false
+  name        = "fly"
+  description = "Container image with Concourse Fly and AWS CLI"
+  auto_init   = false
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
@@ -13,7 +13,7 @@ resource "github_repository" "fly" {
   }
 
   template {
-    owner = var.github_organization
+    owner      = var.github_organization
     repository = "dataworks-repo-template-docker"
   }
 }
@@ -25,12 +25,12 @@ resource "github_team_repository" "fly_dataworks" {
 }
 
 resource "github_branch_protection" "fly_master" {
-  branch         = github_repository.fly.default_branch
-  repository     = github_repository.fly.name
+  pattern        = github_repository.fly.default_branch
+  repository_id  = github_repository.fly.name
   enforce_admins = true
 
   required_status_checks {
-    strict = true
+    strict   = true
     contexts = ["docker-build-and-scan"]
   }
 

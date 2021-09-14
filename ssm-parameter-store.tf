@@ -5,7 +5,7 @@ resource "github_repository" "ssm-parameter-store" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -21,8 +21,8 @@ resource "github_team_repository" "ssm-parameter-store-dataworks" {
 }
 
 resource "github_branch_protection" "ssm-parameter-store-master" {
-  branch         = github_repository.ssm-parameter-store.default_branch
-  repository     = github_repository.ssm-parameter-store.name
+  pattern        = github_repository.ssm-parameter-store.default_branch
+  repository_id  = github_repository.ssm-parameter-store.name
   enforce_admins = true
 
   required_status_checks {

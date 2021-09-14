@@ -4,7 +4,7 @@ resource "github_repository" "configure-confluent-kafka-consumer" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default         = "master"
+  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
@@ -20,8 +20,8 @@ resource "github_team_repository" "configure-confluent-kafka-consumer-dataworks"
 }
 
 resource "github_branch_protection" "configure-confluent-kafka-consumer-master" {
-  branch         = github_repository.configure-confluent-kafka-consumer.default_branch
-  repository     = github_repository.configure-confluent-kafka-consumer.name
+  pattern        = github_repository.configure-confluent-kafka-consumer.default_branch
+  repository_id  = github_repository.configure-confluent-kafka-consumer.name
   enforce_admins = true
 
   required_status_checks {

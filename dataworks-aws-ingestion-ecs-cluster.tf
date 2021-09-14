@@ -25,8 +25,8 @@ resource "github_team_repository" "dataworks_aws_ingestion_ecs_cluster_dataworks
 }
 
 resource "github_branch_protection" "dataworks_aws_ingestion_ecs_cluster_master" {
-  branch         = github_repository.dataworks_aws_ingestion_ecs_cluster.default_branch
-  repository     = github_repository.dataworks_aws_ingestion_ecs_cluster.name
+  pattern        = github_repository.dataworks_aws_ingestion_ecs_cluster.default_branch
+  repository_id  = github_repository.dataworks_aws_ingestion_ecs_cluster.name
   enforce_admins = true
 
   required_status_checks {

@@ -25,8 +25,8 @@ resource "github_team_repository" "historic_data_loader_dataworks" {
 }
 
 resource "github_branch_protection" "historic_data_loader_master" {
-  branch         = github_repository.historic_data_loader.default_branch
-  repository     = github_repository.historic_data_loader.name
+  pattern        = github_repository.historic_data_loader.default_branch
+  repository_id  = github_repository.historic_data_loader.name
   enforce_admins = true
 
   required_status_checks {

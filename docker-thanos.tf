@@ -25,8 +25,8 @@ resource "github_team_repository" "docker_thanos_dataworks" {
 }
 
 resource "github_branch_protection" "docker_thanos_master" {
-  branch         = github_repository.docker_thanos.default_branch
-  repository     = github_repository.docker_thanos.name
+  pattern        = github_repository.docker_thanos.default_branch
+  repository_id  = github_repository.docker_thanos.name
   enforce_admins = true
 
   required_status_checks {

@@ -20,8 +20,8 @@ resource "github_team_repository" "tactical-aws-user-creation_dataworks" {
 }
 
 resource "github_branch_protection" "tactical-aws-user-creation_master" {
-  branch         = github_repository.tactical-aws-user-creation.default_branch
-  repository     = github_repository.tactical-aws-user-creation.name
+  pattern        = github_repository.tactical-aws-user-creation.default_branch
+  repository_id  = github_repository.tactical-aws-user-creation.name
   enforce_admins = true
 
   required_status_checks {
