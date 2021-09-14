@@ -5,7 +5,7 @@ resource "github_repository" "aws-analytical-dataset-generation" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  default_branch         = "master"
+  github_branch_default         = "master"
   has_issues             = true
   topics                 = concat(local.common_topics, local.aws_topics)
 

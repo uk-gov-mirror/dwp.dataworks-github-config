@@ -4,7 +4,7 @@ resource "github_repository" "terraform-aws-emr-cluster" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  default_branch         = "develop"
+  github_branch_default         = "develop"
   has_issues             = true
   topics                 = concat(local.common_topics, local.aws_topics)
 

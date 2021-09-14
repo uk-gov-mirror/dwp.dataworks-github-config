@@ -4,7 +4,7 @@ resource "github_repository" "aws-authentication" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  default_branch         = "master"
+  github_branch_default         = "master"
   has_issues             = true
   topics                 = local.common_topics
   auto_init              = true
