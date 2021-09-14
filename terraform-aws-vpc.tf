@@ -4,7 +4,6 @@ resource "github_repository" "terraform-aws-vpc" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default  = "master"
   has_issues             = true
   topics                 = concat(local.common_topics, local.aws_topics)
 

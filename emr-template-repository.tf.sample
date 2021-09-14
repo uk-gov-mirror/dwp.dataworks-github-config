@@ -22,6 +22,16 @@ resource "github_repository" "example" {
   }
 }
 
+resource "github_branch" "master" {
+  repository = github_repository.example.name
+  branch     = "master"
+}
+
+resource "github_branch_default" "default"{
+  repository = github_repository.example.name
+  branch     = github_branch.master.branch
+}
+
 resource "github_team_repository" "example_dataworks" {
   repository = github_repository.example.name
   team_id    = github_team.dataworks.id

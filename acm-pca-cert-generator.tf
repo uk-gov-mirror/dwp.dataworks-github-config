@@ -12,16 +12,6 @@ resource "github_repository" "acm-pca-cert-generator" {
   }
 }
 
-resource "github_branch" "master" {
-  repository = github_repository.acm-pca-cert-generator.name
-  branch     = "master"
-}
-
-resource "github_branch_default" "default"{
-  repository = github_repository.acm-pca-cert-generator.name
-  branch     = github_branch.master.branch
-}
-
 resource "github_team_repository" "acm-pca-cert-generator-dataworks" {
   repository = github_repository.acm-pca-cert-generator.name
   team_id    = github_team.dataworks.id

@@ -5,7 +5,6 @@ resource "github_repository" "ucfs-claimant-get-award-details" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  github_branch_default  = "master"
   has_issues             = true
   topics                 = local.common_topics
 
