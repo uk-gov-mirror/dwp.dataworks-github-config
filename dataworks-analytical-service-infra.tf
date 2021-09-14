@@ -42,23 +42,23 @@ resource "github_issue_label" "dataworks-analytical-service-infra" {
   repository = github_repository.dataworks-analytical-service-infra.name
 }
 
-resource "github_repository_webhook" "dataworks-analytical-service-infra" {
-  repository = github_repository.dataworks-analytical-service-infra.name
-  events     = ["push"]
+# resource "github_repository_webhook" "dataworks-analytical-service-infra" {
+#   repository = github_repository.dataworks-analytical-service-infra.name
+#   events     = ["push"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-service-infra/resources/${github_repository.dataworks-analytical-service-infra.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-service-infra/resources/${github_repository.dataworks-analytical-service-infra.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }
 
-resource "github_repository_webhook" "dataworks-analytical-service-infra_pr" {
-  repository = github_repository.dataworks-analytical-service-infra.name
-  events     = ["pull_request"]
+# resource "github_repository_webhook" "dataworks-analytical-service-infra_pr" {
+#   repository = github_repository.dataworks-analytical-service-infra.name
+#   events     = ["pull_request"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-service-infra/resources/${github_repository.dataworks-analytical-service-infra.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-service-infra/resources/${github_repository.dataworks-analytical-service-infra.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }
 

@@ -43,23 +43,23 @@ resource "github_issue_label" "aws-analytical-dataset-generation" {
   repository = github_repository.aws-analytical-dataset-generation.name
 }
 
-resource "github_repository_webhook" "aws_analytical_dataset_generation" {
-  repository = github_repository.aws-analytical-dataset-generation.name
-  events     = ["push"]
+# resource "github_repository_webhook" "aws_analytical_dataset_generation" {
+#   repository = github_repository.aws-analytical-dataset-generation.name
+#   events     = ["push"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-dataset-generation/resources/${github_repository.aws-analytical-dataset-generation.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-dataset-generation/resources/${github_repository.aws-analytical-dataset-generation.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }
 
-resource "github_repository_webhook" "aws_analytical_dataset_generation_pr" {
-  repository = github_repository.aws-analytical-dataset-generation.name
-  events     = ["pull_request"]
+# resource "github_repository_webhook" "aws_analytical_dataset_generation_pr" {
+#   repository = github_repository.aws-analytical-dataset-generation.name
+#   events     = ["pull_request"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-dataset-generation/resources/${github_repository.aws-analytical-dataset-generation.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-dataset-generation/resources/${github_repository.aws-analytical-dataset-generation.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }
 

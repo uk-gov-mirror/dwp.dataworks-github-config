@@ -56,25 +56,25 @@ resource "null_resource" "dataworks_development_tools" {
   }
 }
 
-resource "github_repository_webhook" "dataworks_development_tools" {
-  repository = github_repository.dataworks_development_tools.name
-  events     = ["push"]
+# resource "github_repository_webhook" "dataworks_development_tools" {
+#   repository = github_repository.dataworks_development_tools.name
+#   events     = ["push"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/development_tools/resources/${github_repository.dataworks_development_tools.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/development_tools/resources/${github_repository.dataworks_development_tools.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }
 
-resource "github_repository_webhook" "dataworks_development_tools_pr" {
-  repository = github_repository.dataworks_development_tools.name
-  events     = ["pull_request"]
+# resource "github_repository_webhook" "dataworks_development_tools_pr" {
+#   repository = github_repository.dataworks_development_tools.name
+#   events     = ["pull_request"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/development_tools/resources/${github_repository.dataworks_development_tools.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/development_tools/resources/${github_repository.dataworks_development_tools.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }
 
 resource "github_actions_secret" "dataworks_development_tools_github_email" {
   repository      = github_repository.dataworks_development_tools.name

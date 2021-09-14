@@ -56,22 +56,22 @@ resource "null_resource" "dataworks_aws_ucfs_stub" {
   }
 }
 
-resource "github_repository_webhook" "dataworks_aws_ucfs_stub" {
-  repository = github_repository.dataworks_aws_ucfs_stub.name
-  events     = ["push"]
+# resource "github_repository_webhook" "dataworks_aws_ucfs_stub" {
+#   repository = github_repository.dataworks_aws_ucfs_stub.name
+#   events     = ["push"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${github_repository.dataworks_aws_ucfs_stub.name}/resources/${github_repository.dataworks_aws_ucfs_stub.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${github_repository.dataworks_aws_ucfs_stub.name}/resources/${github_repository.dataworks_aws_ucfs_stub.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }
 
-resource "github_repository_webhook" "dataworks_aws_ucfs_stub_pr" {
-  repository = github_repository.dataworks_aws_ucfs_stub.name
-  events     = ["pull_request"]
+# resource "github_repository_webhook" "dataworks_aws_ucfs_stub_pr" {
+#   repository = github_repository.dataworks_aws_ucfs_stub.name
+#   events     = ["pull_request"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${github_repository.dataworks_aws_ucfs_stub.name}/resources/${github_repository.dataworks_aws_ucfs_stub.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${github_repository.dataworks_aws_ucfs_stub.name}/resources/${github_repository.dataworks_aws_ucfs_stub.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }

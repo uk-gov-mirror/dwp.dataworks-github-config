@@ -60,22 +60,22 @@ resource "null_resource" "dataworks_kafka_reconciliation_infrastructure" {
   }
 }
 
-resource "github_repository_webhook" "dataworks_kafka_reconciliation_infrastructure" {
-  repository = github_repository.dataworks_kafka_reconciliation_infrastructure.name
-  events     = ["push"]
+# resource "github_repository_webhook" "dataworks_kafka_reconciliation_infrastructure" {
+#   repository = github_repository.dataworks_kafka_reconciliation_infrastructure.name
+#   events     = ["push"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_kafka_reconciliation_infrastructure_pipeline_name}/resources/${github_repository.dataworks_kafka_reconciliation_infrastructure.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_kafka_reconciliation_infrastructure_pipeline_name}/resources/${github_repository.dataworks_kafka_reconciliation_infrastructure.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }
 
-resource "github_repository_webhook" "dataworks_kafka_reconciliation_infrastructure_pr" {
-  repository = github_repository.dataworks_kafka_reconciliation_infrastructure.name
-  events     = ["pull_request"]
+# resource "github_repository_webhook" "dataworks_kafka_reconciliation_infrastructure_pr" {
+#   repository = github_repository.dataworks_kafka_reconciliation_infrastructure.name
+#   events     = ["pull_request"]
 
-  configuration {
-    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_kafka_reconciliation_infrastructure_pipeline_name}/resources/${github_repository.dataworks_kafka_reconciliation_infrastructure.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-    content_type = "form"
-  }
-}
+#   configuration {
+#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_kafka_reconciliation_infrastructure_pipeline_name}/resources/${github_repository.dataworks_kafka_reconciliation_infrastructure.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+#     content_type = "form"
+#   }
+# }
