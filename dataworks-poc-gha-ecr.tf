@@ -58,49 +58,49 @@ resource "null_resource" "docker_poc_gha_ecr" {
 resource "github_actions_secret" "dev_ecr_temp_access_key_id" {
   repository      = github_repository.docker_poc_gha_ecr.name
   secret_name     = "DEV_AWS_ECR_TEMP_ACCESS_KEY_ID"
-  plaintext_value = ""
+  plaintext_value = var.gha_dev_ecr.access_key_id
 }
 
 resource "github_actions_secret" "dev_ecr_temp_access_secret_key" {
   repository      = github_repository.docker_poc_gha_ecr.name
   secret_name     = "DEV_AWS_ECR_TEMP_SECRET_ACCESS_KEY"
-  plaintext_value = ""
+  plaintext_value = var.gha_dev_ecr.secret_access_key
 }
 
 resource "github_actions_secret" "dev_ecr_temp_access_session_token" {
   repository      = github_repository.docker_poc_gha_ecr.name
   secret_name     = "DEV_AWS_ECR_TEMP_SESSION_TOKEN"
-  plaintext_value = ""
+  plaintext_value = var.gha_dev_ecr.session_token
 }
 
 resource "github_actions_secret" "dev_aws_account" {
   repository      = github_repository.docker_poc_gha_ecr.name
   secret_name     = "DEV_AWS_ACCOUNT"
-  plaintext_value = ""
+  plaintext_value = var.gha_dev_ecr.account
 }
 
 resource "github_actions_secret" "ecr_temp_access_key_id" {
   repository      = github_repository.docker_poc_gha_ecr.name
   secret_name     = "AWS_ECR_TEMP_ACCESS_KEY_ID"
-  plaintext_value = ""
+  plaintext_value = var.gha_ecr.access_key_id
 }
 
 resource "github_actions_secret" "ecr_temp_access_secret_key" {
   repository      = github_repository.docker_poc_gha_ecr.name
   secret_name     = "AWS_ECR_TEMP_SECRET_ACCESS_KEY"
-  plaintext_value = ""
+  plaintext_value = var.gha_ecr.secret_access_key
 }
 
 resource "github_actions_secret" "ecr_temp_access_session_token" {
   repository      = github_repository.docker_poc_gha_ecr.name
   secret_name     = "AWS_ECR_TEMP_SESSION_TOKEN"
-  plaintext_value = ""
+  plaintext_value = var.gha_ecr.session_token
 }
 
 resource "github_actions_secret" "aws_account" {
   repository      = github_repository.docker_poc_gha_ecr.name
   secret_name     = "AWS_ACCOUNT"
-  plaintext_value = ""
+  plaintext_value = var.gha_ecr.account
 }
 
 

@@ -73,3 +73,35 @@ variable "gha_aws_concourse" {
   })
   description = "AWS access key and secret for GitHub Actions aws-concourse deployment"
 }
+
+variable "gha_dev_ecr" {
+  type = object({
+    access_key_id     = string
+    secret_access_key = string
+    session_token     = string
+    account           = string
+  })
+  description = "AWS access key and secret for GitHub Actions mgmt-dev ECR deployment"
+  default = {
+    access_key_id     = "default"
+    secret_access_key = "default"
+    session_token     = "default"
+    account           = "default"
+  }
+}
+
+variable "gha_ecr" {
+  type = object({
+    access_key_id     = string
+    secret_access_key = string
+    session_token     = string
+    account           = string
+  })
+  description = "AWS access key and secret for GitHub Actions mgmt ECR deployment"
+  default = {
+    access_key_id     = "default"
+    secret_access_key = "default"
+    session_token     = "default"
+    account           = "default"
+  }
+}
