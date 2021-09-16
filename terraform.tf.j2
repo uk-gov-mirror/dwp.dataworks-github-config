@@ -16,6 +16,9 @@ locals {
   account = { {% for key, value in accounts.items() %}
       {{key}} = "{{value}}"{% endfor %}
     }
+
+  admin_team = 5127148
+  
 }
 
 variable "assume_role" {

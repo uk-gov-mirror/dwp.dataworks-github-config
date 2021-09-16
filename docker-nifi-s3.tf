@@ -21,7 +21,7 @@ resource "github_team_repository" "docker-nifi-s3-dataworks" {
 
 resource "github_team_repository" "docker-nifi-s3-admin" {
   repository = github_repository.docker-nifi-s3.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

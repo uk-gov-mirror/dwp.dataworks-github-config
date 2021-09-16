@@ -26,7 +26,7 @@ resource "github_team_repository" "dataworks_audit_data_ingest_dataworks" {
 
 resource "github_team_repository" "dataworks_audit_data_ingest-admin" {
   repository = github_repository.dataworks_audit_data_ingest.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

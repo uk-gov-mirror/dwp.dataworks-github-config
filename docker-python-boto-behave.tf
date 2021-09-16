@@ -21,7 +21,7 @@ resource "github_team_repository" "docker-python-boto-behave-dataworks" {
 
 resource "github_team_repository" "docker-python-boto-behave-admin" {
   repository = github_repository.docker-python-boto-behave.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

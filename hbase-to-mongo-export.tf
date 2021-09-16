@@ -21,7 +21,7 @@ resource "github_team_repository" "hbase-to-mongo-export-dataworks" {
 
 resource "github_team_repository" "hbase-to-mongo-export-admin" {
   repository = github_repository.hbase-to-mongo-export.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

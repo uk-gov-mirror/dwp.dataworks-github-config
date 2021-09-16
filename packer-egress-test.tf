@@ -21,7 +21,7 @@ resource "github_team_repository" "packer-egress-test-dataworks" {
 
 resource "github_team_repository" "packer-egress-test-admin" {
   repository = github_repository.packer-egress-test.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

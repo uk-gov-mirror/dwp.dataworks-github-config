@@ -26,7 +26,7 @@ resource "github_team_repository" "aws_terraform_tag_check_dataworks" {
 
 resource "github_team_repository" "aws_terraform_tag_check-admin" {
   repository = github_repository.aws_terraform_tag_check.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

@@ -21,7 +21,7 @@ resource "github_team_repository" "dataworks-analytical-custom-auth-flow-datawor
 
 resource "github_team_repository" "dataworks-analytical-custom-auth-flow-admin" {
   repository = github_repository.dataworks-analytical-custom-auth-flow.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

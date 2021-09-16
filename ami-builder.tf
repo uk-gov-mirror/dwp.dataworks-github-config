@@ -21,7 +21,7 @@ resource "github_team_repository" "ami-builder-dataworks" {
 
 resource "github_team_repository" "ami-builder-admin" {
   repository = github_repository.ami-builder.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

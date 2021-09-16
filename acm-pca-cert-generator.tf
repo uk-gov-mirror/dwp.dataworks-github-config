@@ -21,7 +21,7 @@ resource "github_team_repository" "acm-pca-cert-generator-dataworks" {
 
 resource "github_team_repository" "acm-pca-cert-generator-admin" {
   repository = github_repository.acm-pca-cert-generator.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 
@@ -83,13 +83,13 @@ resource "github_actions_secret" "acm-pca-cert-generator_snyk_token" {
   plaintext_value = var.snyk_token
 }
 
-# resource "github_repository_webhook" "acm-pca-cert-generator" {
-#   repository = github_repository.acm-pca-cert-generator.name
-#   events     = ["release"]
+resource "github_repository_webhook" "acm-pca-cert-generator" {
+  repository = github_repository.acm-pca-cert-generator.name
+  events     = ["release"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/asset-mgmt-${github_repository.acm-pca-cert-generator.name}/resources/${github_repository.acm-pca-cert-generator.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/asset-mgmt-${github_repository.acm-pca-cert-generator.name}/resources/${github_repository.acm-pca-cert-generator.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 

@@ -21,7 +21,7 @@ resource "github_team_repository" "concourse-control-tower-dataworks" {
 
 resource "github_team_repository" "concourse-control-tower-admin" {
   repository = github_repository.concourse-control-tower.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

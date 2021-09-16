@@ -26,7 +26,7 @@ resource "github_team_repository" "dataworks_corporate_storage_coalescence_dataw
 
 resource "github_team_repository" "dataworks_corporate_storage_coalescence-admin" {
   repository = github_repository.dataworks_corporate_storage_coalescence.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

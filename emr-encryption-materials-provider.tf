@@ -25,7 +25,7 @@ resource "github_team_repository" "emr-encryption-materials-provider-dataworks" 
 
 resource "github_team_repository" "emr-encryption-materials-provider-admin" {
   repository = github_repository.emr-encryption-materials-provider.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

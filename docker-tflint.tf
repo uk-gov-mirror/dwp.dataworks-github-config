@@ -26,7 +26,7 @@ resource "github_team_repository" "docker_tflint_dataworks" {
 
 resource "github_team_repository" "docker_tflint-admin" {
   repository = github_repository.docker_tflint.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

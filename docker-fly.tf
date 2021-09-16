@@ -26,7 +26,7 @@ resource "github_team_repository" "fly_dataworks" {
 
 resource "github_team_repository" "fly-admin" {
   repository = github_repository.fly.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

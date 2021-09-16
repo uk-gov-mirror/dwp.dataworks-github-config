@@ -26,7 +26,7 @@ resource "github_team_repository" "hive_exporter_dataworks" {
 
 resource "github_team_repository" "hive_exporter-admin" {
   repository = github_repository.hive_exporter.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

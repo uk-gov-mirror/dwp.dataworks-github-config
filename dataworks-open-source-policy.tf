@@ -21,7 +21,7 @@ resource "github_team_repository" "dataworks-open-source-policy-dataworks" {
 
 resource "github_team_repository" "dataworks-open-source-policy-admin" {
   repository = github_repository.dataworks-open-source-policy.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

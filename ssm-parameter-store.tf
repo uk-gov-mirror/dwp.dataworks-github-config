@@ -22,7 +22,7 @@ resource "github_team_repository" "ssm-parameter-store-dataworks" {
 
 resource "github_team_repository" "ssm-parameter-store-admin" {
   repository = github_repository.ssm-parameter-store.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

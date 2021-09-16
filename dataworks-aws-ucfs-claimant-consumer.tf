@@ -26,7 +26,7 @@ resource "github_team_repository" "dataworks_aws_ucfs_claimant_consumer_datawork
 
 resource "github_team_repository" "dataworks_aws_ucfs_claimant_consumer-admin" {
   repository = github_repository.dataworks_aws_ucfs_claimant_consumer.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

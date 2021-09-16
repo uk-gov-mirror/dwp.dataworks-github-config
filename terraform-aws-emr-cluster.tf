@@ -21,7 +21,7 @@ resource "github_team_repository" "terraform-aws-emr-cluster-dataworks" {
 
 resource "github_team_repository" "terraform-aws-emr-cluster-admin" {
   repository = github_repository.terraform-aws-emr-cluster.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

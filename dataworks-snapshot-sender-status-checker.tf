@@ -26,7 +26,7 @@ resource "github_team_repository" "dataworks_snapshot_sender_status_checker_data
 
 resource "github_team_repository" "dataworks_snapshot_sender_status_checker-admin" {
   repository = github_repository.dataworks_snapshot_sender_status_checker.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

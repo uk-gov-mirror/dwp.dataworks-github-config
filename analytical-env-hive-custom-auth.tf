@@ -26,7 +26,7 @@ resource "github_team_repository" "analytical_env_hive_custom_auth_dataworks" {
 
 resource "github_team_repository" "analytical_env_hive_custom_auth-admin" {
   repository = github_repository.analytical_env_hive_custom_auth.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

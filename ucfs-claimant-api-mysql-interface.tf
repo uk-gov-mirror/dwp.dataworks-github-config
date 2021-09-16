@@ -26,7 +26,7 @@ resource "github_team_repository" "ucfs_claimant_api_mysql_interface_dataworks" 
 
 resource "github_team_repository" "ucfs_claimant_api_mysql_interface-admin" {
   repository = github_repository.ucfs_claimant_api_mysql_interface.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

@@ -26,7 +26,7 @@ resource "github_team_repository" "dataworks_aws_bgdc_connectivity_dataworks" {
 
 resource "github_team_repository" "dataworks_aws_bgdc_connectivity-admin" {
   repository = github_repository.dataworks_aws_bgdc_connectivity.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

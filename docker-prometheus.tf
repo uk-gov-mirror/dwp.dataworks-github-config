@@ -27,7 +27,7 @@ resource "github_team_repository" "docker_prometheus_dataworks" {
 
 resource "github_team_repository" "docker_prometheus-admin" {
   repository = github_repository.docker_prometheus.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

@@ -26,7 +26,7 @@ resource "github_team_repository" "aws_azkaban_dataworks" {
 
 resource "github_team_repository" "aws_azkaban-admin" {
   repository = github_repository.aws_azkaban.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

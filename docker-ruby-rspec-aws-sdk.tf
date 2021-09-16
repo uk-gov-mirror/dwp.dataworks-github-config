@@ -21,7 +21,7 @@ resource "github_team_repository" "docker-ruby-rspec-aws-sdk-dataworks" {
 
 resource "github_team_repository" "docker-ruby-rspec-aws-sdk-admin" {
   repository = github_repository.docker-ruby-rspec-aws-sdk.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

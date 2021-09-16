@@ -21,7 +21,7 @@ resource "github_team_repository" "aws-sns-to-ses-mailer-dataworks" {
 
 resource "github_team_repository" "aws-sns-to-ses-mailer-admin" {
   repository = github_repository.aws-sns-to-ses-mailer.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

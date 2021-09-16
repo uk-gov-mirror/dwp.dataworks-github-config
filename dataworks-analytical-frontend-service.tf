@@ -25,7 +25,7 @@ resource "github_team_repository" "frontend-service-dataworks" {
 
 resource "github_team_repository" "frontend-service-admin" {
   repository = github_repository.frontend-service.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

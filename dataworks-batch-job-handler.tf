@@ -26,7 +26,7 @@ resource "github_team_repository" "dataworks_batch_job_handler_dataworks" {
 
 resource "github_team_repository" "dataworks_batch_job_handler-admin" {
   repository = github_repository.dataworks_batch_job_handler.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

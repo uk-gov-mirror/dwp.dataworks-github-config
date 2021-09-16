@@ -21,7 +21,7 @@ resource "github_team_repository" "data-key-service-dataworks" {
 
 resource "github_team_repository" "data-key-service-admin" {
   repository = github_repository.data-key-service.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

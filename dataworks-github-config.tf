@@ -21,7 +21,7 @@ resource "github_team_repository" "dataworks-github-config-dataworks" {
 
 resource "github_team_repository" "dataworks-github-config-admin" {
   repository = github_repository.dataworks-github-config.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

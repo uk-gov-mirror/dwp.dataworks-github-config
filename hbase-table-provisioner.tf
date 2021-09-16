@@ -26,7 +26,7 @@ resource "github_team_repository" "hbase_table_provisioner_dataworks" {
 
 resource "github_team_repository" "hbase_table_provisioner-admin" {
   repository = github_repository.hbase_table_provisioner.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

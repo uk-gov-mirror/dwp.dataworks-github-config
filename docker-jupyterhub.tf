@@ -20,7 +20,7 @@ resource "github_team_repository" "docker-jupyterhub-dataworks" {
 
 resource "github_team_repository" "docker-jupyterhub-admin" {
   repository = github_repository.docker-jupyterhub.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

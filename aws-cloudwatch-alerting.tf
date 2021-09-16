@@ -21,7 +21,7 @@ resource "github_team_repository" "aws-cloudwatch-alerting-dataworks" {
 
 resource "github_team_repository" "aws-cloudwatch-alerting-admin" {
   repository = github_repository.aws-cloudwatch-alerting.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

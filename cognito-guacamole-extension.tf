@@ -21,7 +21,7 @@ resource "github_team_repository" "cognito-guacamole-extension-dataworks" {
 
 resource "github_team_repository" "cognito-guacamole-extension-admin" {
   repository = github_repository.cognito-guacamole-extension.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

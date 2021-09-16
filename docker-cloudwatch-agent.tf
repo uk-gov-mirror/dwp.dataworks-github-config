@@ -26,7 +26,7 @@ resource "github_team_repository" "cloudwatch_agent_dataworks" {
 
 resource "github_team_repository" "cloudwatch_agent-admin" {
   repository = github_repository.cloudwatch_agent.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

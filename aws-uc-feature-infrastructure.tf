@@ -30,7 +30,7 @@ resource "github_team_repository" "aws_uc_feature_infrastructure_dataworks" {
 
 resource "github_team_repository" "aws_uc_feature_infrastructure_admin" {
   repository = github_repository.aws_uc_feature_infrastructure.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

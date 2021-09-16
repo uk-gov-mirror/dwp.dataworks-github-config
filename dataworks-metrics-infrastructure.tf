@@ -25,7 +25,7 @@ resource "github_team_repository" "dataworks_metrics_infrastructure_dataworks" {
 
 resource "github_team_repository" "dataworks_metrics_infrastructure_admin" {
   repository = github_repository.dataworks_metrics_infrastructure.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

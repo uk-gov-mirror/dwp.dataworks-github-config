@@ -25,7 +25,7 @@ resource "github_team_repository" "docker_create_metrics_data_batch_dataworks" {
 
 resource "github_team_repository" "docker_create_metrics_data_batch-admin" {
   repository = github_repository.docker_create_metrics_data_batch.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

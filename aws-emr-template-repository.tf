@@ -31,7 +31,7 @@ resource "github_team_repository" "aws_emr_template_repository_dataworks" {
 
 resource "github_team_repository" "aws_emr_template_repository_admin" {
   repository = github_repository.aws_emr_template_repository.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

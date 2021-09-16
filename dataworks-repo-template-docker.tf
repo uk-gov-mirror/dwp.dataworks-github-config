@@ -26,7 +26,7 @@ resource "github_team_repository" "dataworks_repo_template_docker_dataworks" {
 
 resource "github_team_repository" "dataworks_repo_template_docker-admin" {
   repository = github_repository.dataworks_repo_template_docker.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

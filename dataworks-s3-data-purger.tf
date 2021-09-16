@@ -26,7 +26,7 @@ resource "github_team_repository" "dataworks_s3_data_purger_dataworks" {
 
 resource "github_team_repository" "dataworks_s3_data_purger-admin" {
   repository = github_repository.dataworks_s3_data_purger.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

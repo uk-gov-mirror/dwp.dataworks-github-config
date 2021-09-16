@@ -21,7 +21,7 @@ resource "github_team_repository" "docker-jinja-yaml-aws-dataworks" {
 
 resource "github_team_repository" "docker-jinja-yaml-aws-admin" {
   repository = github_repository.docker-jinja-yaml-aws.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

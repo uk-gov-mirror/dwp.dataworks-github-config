@@ -26,7 +26,7 @@ resource "github_team_repository" "terraform_aws_waf" {
 
 resource "github_team_repository" "terraform_aws_waf-admin" {
   repository = github_repository.terraform_aws_waf.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

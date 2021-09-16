@@ -26,7 +26,7 @@ resource "github_team_repository" "historic_data_loader_dataworks" {
 
 resource "github_team_repository" "historic_data_loader-admin" {
   repository = github_repository.historic_data_loader.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

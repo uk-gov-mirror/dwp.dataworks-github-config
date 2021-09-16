@@ -21,7 +21,7 @@ resource "github_team_repository" "docker-ansible-pass-gpg-dataworks" {
 
 resource "github_team_repository" "docker-ansible-pass-gpg-admin" {
   repository = github_repository.docker-ansible-pass-gpg.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

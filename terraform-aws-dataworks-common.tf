@@ -21,7 +21,7 @@ resource "github_team_repository" "terraform_aws_dataworks_common_dataworks" {
 
 resource "github_team_repository" "terraform_aws_dataworks_common-admin" {
   repository = github_repository.terraform_aws_dataworks_common.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

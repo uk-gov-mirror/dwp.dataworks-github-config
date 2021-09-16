@@ -26,7 +26,7 @@ resource "github_team_repository" "analytical_dataset_generation_exporter_datawo
 
 resource "github_team_repository" "analytical_dataset_generation_exporter-admin" {
   repository = github_repository.analytical_dataset_generation_exporter.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

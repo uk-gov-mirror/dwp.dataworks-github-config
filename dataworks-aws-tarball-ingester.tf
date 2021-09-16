@@ -26,7 +26,7 @@ resource "github_team_repository" "dataworks_aws_tarball_ingester_dataworks" {
 
 resource "github_team_repository" "dataworks_aws_tarball_ingester-admin" {
   repository = github_repository.dataworks_aws_tarball_ingester.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

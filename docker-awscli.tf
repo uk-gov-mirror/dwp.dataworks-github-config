@@ -25,7 +25,7 @@ resource "github_team_repository" "docker_awscli_dataworks" {
 
 resource "github_team_repository" "docker_awscli-admin" {
   repository = github_repository.docker_awscli.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

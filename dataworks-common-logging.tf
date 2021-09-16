@@ -21,7 +21,7 @@ resource "github_team_repository" "dataworks-common-logging-dataworks" {
 
 resource "github_team_repository" "dataworks-common-logging-admin" {
   repository = github_repository.dataworks-common-logging.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

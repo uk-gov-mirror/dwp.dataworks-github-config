@@ -25,7 +25,7 @@ resource "github_team_repository" "aws-pdm-dataset-generation_dataworks" {
 
 resource "github_team_repository" "aws-pdm-dataset-generation-admin" {
   repository = github_repository.aws-pdm-dataset-generation.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 

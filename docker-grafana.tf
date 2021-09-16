@@ -26,7 +26,7 @@ resource "github_team_repository" "docker_grafana_dataworks" {
 
 resource "github_team_repository" "docker_grafana-admin" {
   repository = github_repository.docker_grafana.name
-  team_id    = github_team.dataworks_admins.id
+  team_id    = local.admin_team
   permission = "admin"
 }
 
