@@ -66,22 +66,22 @@ resource "null_resource" "dataworks_aws_bgdc_interface" {
   }
 }
 
-# resource "github_repository_webhook" "dataworks_aws_bgdc_interface" {
-#   repository = github_repository.dataworks_aws_bgdc_interface.name
-#   events     = ["push"]
+resource "github_repository_webhook" "dataworks_aws_bgdc_interface" {
+  repository = github_repository.dataworks_aws_bgdc_interface.name
+  events     = ["push"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_aws_bgdc_interface_pipeline_name}/resources/${github_repository.dataworks_aws_bgdc_interface.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_aws_bgdc_interface_pipeline_name}/resources/${github_repository.dataworks_aws_bgdc_interface.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
-# resource "github_repository_webhook" "dataworks_aws_bgdc_interface_pr" {
-#   repository = github_repository.dataworks_aws_bgdc_interface.name
-#   events     = ["pull_request"]
+resource "github_repository_webhook" "dataworks_aws_bgdc_interface_pr" {
+  repository = github_repository.dataworks_aws_bgdc_interface.name
+  events     = ["pull_request"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_aws_bgdc_interface_pipeline_name}/resources/${github_repository.dataworks_aws_bgdc_interface.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_aws_bgdc_interface_pipeline_name}/resources/${github_repository.dataworks_aws_bgdc_interface.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}

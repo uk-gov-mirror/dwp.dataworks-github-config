@@ -75,12 +75,12 @@ resource "github_actions_secret" "emr-encryption-materials-provider-slack-webhoo
   plaintext_value = var.slack_webhook_url
 }
 
-# resource "github_repository_webhook" "emr-encryption-materials-provider" {
-#   repository = github_repository.emr-encryption-materials-provider.name
-#   events     = ["push"]
+resource "github_repository_webhook" "emr-encryption-materials-provider" {
+  repository = github_repository.emr-encryption-materials-provider.name
+  events     = ["push"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.emr_encryptions_material_provider_pipeline_name}/resources/${github_repository.emr-encryption-materials-provider.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.emr_encryptions_material_provider_pipeline_name}/resources/${github_repository.emr-encryption-materials-provider.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}

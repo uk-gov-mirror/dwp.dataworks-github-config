@@ -66,22 +66,22 @@ resource "null_resource" "dataworks_aws_data_egress" {
   }
 }
 
-# resource "github_repository_webhook" "dataworks_aws_data_egress" {
-#   repository = github_repository.dataworks_aws_data_egress.name
-#   events     = ["push"]
+resource "github_repository_webhook" "dataworks_aws_data_egress" {
+  repository = github_repository.dataworks_aws_data_egress.name
+  events     = ["push"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_aws_data_egress_pipeline_name}/resources/${github_repository.dataworks_aws_data_egress.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_aws_data_egress_pipeline_name}/resources/${github_repository.dataworks_aws_data_egress.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
-# resource "github_repository_webhook" "dataworks_aws_data_egress_pr" {
-#   repository = github_repository.dataworks_aws_data_egress.name
-#   events     = ["pull_request"]
+resource "github_repository_webhook" "dataworks_aws_data_egress_pr" {
+  repository = github_repository.dataworks_aws_data_egress.name
+  events     = ["pull_request"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_aws_data_egress_pipeline_name}/resources/${github_repository.dataworks_aws_data_egress.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_aws_data_egress_pipeline_name}/resources/${github_repository.dataworks_aws_data_egress.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}

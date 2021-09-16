@@ -48,35 +48,35 @@ resource "github_issue_label" "aws-analytical-env" {
   repository = github_repository.aws-analytical-env.name
 }
 
-# resource "github_repository_webhook" "aws-analytical-env" {
-#   repository = github_repository.aws-analytical-env.name
-#   events     = ["push"]
+resource "github_repository_webhook" "aws-analytical-env" {
+  repository = github_repository.aws-analytical-env.name
+  events     = ["push"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-env/resources/${github_repository.aws-analytical-env.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-env/resources/${github_repository.aws-analytical-env.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
-# resource "github_repository_webhook" "aws-analytical-env_pr" {
-#   repository = github_repository.aws-analytical-env.name
-#   events     = ["pull_request"]
+resource "github_repository_webhook" "aws-analytical-env_pr" {
+  repository = github_repository.aws-analytical-env.name
+  events     = ["pull_request"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-env/resources/${github_repository.aws-analytical-env.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/analytical-env/resources/${github_repository.aws-analytical-env.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
-# resource "github_repository_webhook" "aws-rbac" {
-#   repository = github_repository.aws-analytical-env.name
-#   events     = ["push"]
+resource "github_repository_webhook" "aws-rbac" {
+  repository = github_repository.aws-analytical-env.name
+  events     = ["push"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/aws-rbac/resources/${github_repository.aws-analytical-env.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/aws-rbac/resources/${github_repository.aws-analytical-env.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
 resource "github_actions_secret" "analytical_env_terraform_version" {
   repository      = github_repository.aws-analytical-env.name

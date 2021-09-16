@@ -62,23 +62,23 @@ resource "null_resource" "dataworks_internet_ingress" {
   }
 }
 
-# resource "github_repository_webhook" "dataworks_internet_ingress" {
-#   repository = github_repository.dataworks_internet_ingress.name
-#   events     = ["push"]
+resource "github_repository_webhook" "dataworks_internet_ingress" {
+  repository = github_repository.dataworks_internet_ingress.name
+  events     = ["push"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/internet-ingress/resources/${github_repository.dataworks_internet_ingress.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/internet-ingress/resources/${github_repository.dataworks_internet_ingress.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
-# resource "github_repository_webhook" "dataworks_internet_ingress_pr" {
-#   repository = github_repository.dataworks_internet_ingress.name
-#   events     = ["pull_request"]
+resource "github_repository_webhook" "dataworks_internet_ingress_pr" {
+  repository = github_repository.dataworks_internet_ingress.name
+  events     = ["pull_request"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/internet-ingress/resources/${github_repository.dataworks_internet_ingress.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/internet-ingress/resources/${github_repository.dataworks_internet_ingress.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 

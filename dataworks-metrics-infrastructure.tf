@@ -54,25 +54,25 @@ resource "github_issue_label" "dataworks_metrics_infrastructure" {
   repository = github_repository.dataworks_metrics_infrastructure.name
 }
 
-# resource "github_repository_webhook" "dataworks_metrics_infrastructure" {
-#   repository = github_repository.dataworks_metrics_infrastructure.name
-#   events     = ["push"]
+resource "github_repository_webhook" "dataworks_metrics_infrastructure" {
+  repository = github_repository.dataworks_metrics_infrastructure.name
+  events     = ["push"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_metrics_infrastructure_pipeline_name}/resources/${github_repository.dataworks_metrics_infrastructure.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_metrics_infrastructure_pipeline_name}/resources/${github_repository.dataworks_metrics_infrastructure.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
-# resource "github_repository_webhook" "dataworks_metrics_infrastructure_pr" {
-#   repository = github_repository.dataworks_metrics_infrastructure.name
-#   events     = ["pull_request"]
+resource "github_repository_webhook" "dataworks_metrics_infrastructure_pr" {
+  repository = github_repository.dataworks_metrics_infrastructure.name
+  events     = ["pull_request"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_metrics_infrastructure_pipeline_name}/resources/${github_repository.dataworks_metrics_infrastructure.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.dataworks_metrics_infrastructure_pipeline_name}/resources/${github_repository.dataworks_metrics_infrastructure.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
 resource "github_actions_secret" "dataworks_metrics_infrastructure_terraform_version" {
   repository      = github_repository.dataworks_metrics_infrastructure.name

@@ -62,22 +62,22 @@ resource "null_resource" "aws_azkaban" {
   }
 }
 
-# resource "github_repository_webhook" "aws_azkaban" {
-#   repository = github_repository.aws_azkaban.name
-#   events     = ["push"]
+resource "github_repository_webhook" "aws_azkaban" {
+  repository = github_repository.aws_azkaban.name
+  events     = ["push"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${github_repository.aws_azkaban.name}/resources/${github_repository.aws_azkaban.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${github_repository.aws_azkaban.name}/resources/${github_repository.aws_azkaban.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
-# resource "github_repository_webhook" "aws_azkaban_pr" {
-#   repository = github_repository.aws_azkaban.name
-#   events     = ["pull_request"]
+resource "github_repository_webhook" "aws_azkaban_pr" {
+  repository = github_repository.aws_azkaban.name
+  events     = ["pull_request"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${github_repository.aws_azkaban.name}/resources/${github_repository.aws_azkaban.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${github_repository.aws_azkaban.name}/resources/${github_repository.aws_azkaban.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}

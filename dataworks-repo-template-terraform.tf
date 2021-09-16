@@ -47,23 +47,23 @@ resource "github_issue_label" "dataworks_repo_template_terraform" {
   repository = github_repository.dataworks_repo_template_terraform.name
 }
 
-# resource "github_repository_webhook" "dataworks_repo_template_terraform" {
-#   repository = github_repository.dataworks_repo_template_terraform.name
-#   events     = ["push"]
+resource "github_repository_webhook" "dataworks_repo_template_terraform" {
+  repository = github_repository.dataworks_repo_template_terraform.name
+  events     = ["push"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/repo-template-terraform/resources/${github_repository.dataworks_repo_template_terraform.name}/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/repo-template-terraform/resources/${github_repository.dataworks_repo_template_terraform.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
-# resource "github_repository_webhook" "dataworks_repo_template_terraform_pr" {
-#   repository = github_repository.dataworks_repo_template_terraform.name
-#   events     = ["pull_request"]
+resource "github_repository_webhook" "dataworks_repo_template_terraform_pr" {
+  repository = github_repository.dataworks_repo_template_terraform.name
+  events     = ["pull_request"]
 
-#   configuration {
-#     url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/repo-template-terraform/resources/${github_repository.dataworks_repo_template_terraform.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
-#     content_type = "form"
-#   }
-# }
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/repo-template-terraform/resources/${github_repository.dataworks_repo_template_terraform.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
 
