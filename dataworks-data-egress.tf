@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_data_egress_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_data_egress-admin" {
+  repository = github_repository.dataworks_data_egress.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_data_egress_master" {
   branch         = github_repository.dataworks_data_egress.default_branch
   repository     = github_repository.dataworks_data_egress.name

@@ -19,6 +19,12 @@ resource "github_team_repository" "docker-python-pyspark-pytest-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker-python-pyspark-pytest-admin" {
+  repository = github_repository.docker-python-pyspark-pytest.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker-python-pyspark-pytest-master" {
   branch         = github_repository.docker-python-pyspark-pytest.default_branch
   repository     = github_repository.docker-python-pyspark-pytest.name

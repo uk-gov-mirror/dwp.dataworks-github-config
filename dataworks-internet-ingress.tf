@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_internet_ingress_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_internet_ingress-admin" {
+  repository = github_repository.dataworks_internet_ingress.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_internet_ingress_master" {
   branch         = github_repository.dataworks_internet_ingress.default_branch
   repository     = github_repository.dataworks_internet_ingress.name

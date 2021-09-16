@@ -19,6 +19,12 @@ resource "github_team_repository" "manage-mysql-user-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "manage-mysql-user-admin" {
+  repository = github_repository.manage-mysql-user.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "manage-mysql-user-master" {
   branch         = github_repository.manage-mysql-user.default_branch
   repository     = github_repository.manage-mysql-user.name

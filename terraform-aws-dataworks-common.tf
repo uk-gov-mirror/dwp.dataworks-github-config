@@ -19,6 +19,12 @@ resource "github_team_repository" "terraform_aws_dataworks_common_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "terraform_aws_dataworks_common-admin" {
+  repository = github_repository.terraform_aws_dataworks_common.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "terraform_aws_dataworks_common_master" {
   branch         = github_repository.terraform_aws_dataworks_common.default_branch
   repository     = github_repository.terraform_aws_dataworks_common.name

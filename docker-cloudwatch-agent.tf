@@ -24,6 +24,12 @@ resource "github_team_repository" "cloudwatch_agent_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "cloudwatch_agent-admin" {
+  repository = github_repository.cloudwatch_agent.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "cloudwatch_agent_master" {
   branch         = github_repository.cloudwatch_agent.default_branch
   repository     = github_repository.cloudwatch_agent.name

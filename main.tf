@@ -3,6 +3,11 @@ resource "github_team" "dataworks" {
   privacy = "closed"
 }
 
+resource "github_team" "dataworks_admins" {
+  name    = "DataWorksAdmins"
+  privacy = "closed"
+}
+
 locals {
   common_labels = [
     {

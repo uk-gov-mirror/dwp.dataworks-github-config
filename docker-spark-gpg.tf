@@ -19,6 +19,12 @@ resource "github_team_repository" "docker-spark-gpg-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker-spark-gpg-admin" {
+  repository = github_repository.docker-spark-gpg.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker-spark-gpg-master" {
   branch         = github_repository.docker-spark-gpg.default_branch
   repository     = github_repository.docker-spark-gpg.name

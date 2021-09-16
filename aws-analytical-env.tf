@@ -19,6 +19,12 @@ resource "github_team_repository" "aws-analytical-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "aws-analytical-env-admin" {
+  repository = github_repository.aws-analytical-env.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "aws-analytical-env-master" {
   branch         = github_repository.aws-analytical-env.default_branch
   repository     = github_repository.aws-analytical-env.name

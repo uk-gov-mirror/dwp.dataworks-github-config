@@ -24,6 +24,12 @@ resource "github_team_repository" "example_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "example-admin" {
+  repository = github_repository.example.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "example_master" {
   branch         = github_repository.example.default_branch
   repository     = github_repository.example.name

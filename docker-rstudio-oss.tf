@@ -24,6 +24,12 @@ resource "github_team_repository" "rstudiooss_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "rstudiooss-admin" {
+  repository = github_repository.rstudiooss.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "rstudiooss_master" {
   branch         = github_repository.rstudiooss.default_branch
   repository     = github_repository.rstudiooss.name

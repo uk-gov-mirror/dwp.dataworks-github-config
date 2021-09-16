@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_aws_ingest_consumers_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_aws_ingest_consumers-admin" {
+  repository = github_repository.dataworks_aws_ingest_consumers.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_aws_ingest_consumers_master" {
   branch         = github_repository.dataworks_aws_ingest_consumers.default_branch
   repository     = github_repository.dataworks_aws_ingest_consumers.name

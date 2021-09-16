@@ -23,6 +23,12 @@ resource "github_team_repository" "emr-encryption-materials-provider-dataworks" 
   permission = "push"
 }
 
+resource "github_team_repository" "emr-encryption-materials-provider-admin" {
+  repository = github_repository.emr-encryption-materials-provider.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "emr-encryption-materials-provider-master" {
   branch         = github_repository.emr-encryption-materials-provider.default_branch
   repository     = github_repository.emr-encryption-materials-provider.name

@@ -24,6 +24,12 @@ resource "github_team_repository" "docker_alertmanager_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker_alertmanager-admin" {
+  repository = github_repository.docker_alertmanager.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker_alertmanager_master" {
   branch         = github_repository.docker_alertmanager.default_branch
   repository     = github_repository.docker_alertmanager.name

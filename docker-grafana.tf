@@ -24,6 +24,12 @@ resource "github_team_repository" "docker_grafana_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker_grafana-admin" {
+  repository = github_repository.docker_grafana.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker_grafana_master" {
   branch         = github_repository.docker_grafana.default_branch
   repository     = github_repository.docker_grafana.name

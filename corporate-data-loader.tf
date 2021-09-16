@@ -24,6 +24,12 @@ resource "github_team_repository" "corporate_data_loader_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "corporate_data_loader-admin" {
+  repository = github_repository.corporate_data_loader.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "corporate_data_loader_master" {
   branch         = github_repository.corporate_data_loader.default_branch
   repository     = github_repository.corporate_data_loader.name

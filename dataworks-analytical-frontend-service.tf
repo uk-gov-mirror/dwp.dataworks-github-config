@@ -23,6 +23,12 @@ resource "github_team_repository" "frontend-service-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "frontend-service-admin" {
+  repository = github_repository.frontend-service.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "frontend-service-master" {
   branch         = github_repository.frontend-service.default_branch
   repository     = github_repository.frontend-service.name

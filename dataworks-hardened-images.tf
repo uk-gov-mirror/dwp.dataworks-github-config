@@ -19,6 +19,12 @@ resource "github_team_repository" "dataworks_hardened_images" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_hardened_images-admin" {
+  repository = github_repository.dataworks_hardened_images.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_hardened_images_master" {
   branch         = github_repository.dataworks_hardened_images.default_branch
   repository     = github_repository.dataworks_hardened_images.name

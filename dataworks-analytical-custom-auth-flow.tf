@@ -19,6 +19,12 @@ resource "github_team_repository" "dataworks-analytical-custom-auth-flow-datawor
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks-analytical-custom-auth-flow-admin" {
+  repository = github_repository.dataworks-analytical-custom-auth-flow.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks-analytical-custom-auth-flow-master" {
   branch         = github_repository.dataworks-analytical-custom-auth-flow.default_branch
   repository     = github_repository.dataworks-analytical-custom-auth-flow.name

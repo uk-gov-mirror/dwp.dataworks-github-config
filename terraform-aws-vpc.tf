@@ -19,6 +19,12 @@ resource "github_team_repository" "terraform-aws-vpc-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "terraform-aws-vpc-admin" {
+  repository = github_repository.terraform-aws-vpc.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "terraform-aws-vpc-master" {
   branch         = github_repository.terraform-aws-vpc.default_branch
   repository     = github_repository.terraform-aws-vpc.name

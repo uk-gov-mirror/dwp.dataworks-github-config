@@ -24,6 +24,12 @@ resource "github_team_repository" "analytical_platform_base_image_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "analytical_platform_base_image-admin" {
+  repository = github_repository.analytical_platform_base_image.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "analytical_platform_base_image_master" {
   branch         = github_repository.analytical_platform_base_image.default_branch
   repository     = github_repository.analytical_platform_base_image.name

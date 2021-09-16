@@ -24,6 +24,12 @@ resource "github_team_repository" "ucfs_claimant_kafka_consumer_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "ucfs_claimant_kafka_consumer-admin" {
+  repository = github_repository.ucfs_claimant_kafka_consumer.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "ucfs_claimant_kafka_consumer_master" {
   branch         = github_repository.ucfs_claimant_kafka_consumer.default_branch
   repository     = github_repository.ucfs_claimant_kafka_consumer.name

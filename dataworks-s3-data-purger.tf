@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_s3_data_purger_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_s3_data_purger-admin" {
+  repository = github_repository.dataworks_s3_data_purger.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_s3_data_purger_master" {
   branch         = github_repository.dataworks_s3_data_purger.default_branch
   repository     = github_repository.dataworks_s3_data_purger.name

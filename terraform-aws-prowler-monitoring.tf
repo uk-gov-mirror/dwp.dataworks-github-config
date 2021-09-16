@@ -19,6 +19,12 @@ resource "github_team_repository" "terraform-aws-prowler-monitoring-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "terraform-aws-prowler-monitoring-admin" {
+  repository = github_repository.terraform-aws-prowler-monitoring.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "terraform-aws-prowler-monitoring-master" {
   branch         = github_repository.terraform-aws-prowler-monitoring.default_branch
   repository     = github_repository.terraform-aws-prowler-monitoring.name

@@ -24,6 +24,12 @@ resource "github_team_repository" "cert_retriever_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "cert_retriever-admin" {
+  repository = github_repository.cert_retriever.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "cert_retriever_master" {
   branch         = github_repository.cert_retriever.default_branch
   repository     = github_repository.cert_retriever.name

@@ -24,6 +24,12 @@ resource "github_team_repository" "ucfs_claimant_api_mysql_interface_dataworks" 
   permission = "push"
 }
 
+resource "github_team_repository" "ucfs_claimant_api_mysql_interface-admin" {
+  repository = github_repository.ucfs_claimant_api_mysql_interface.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "ucfs_claimant_api_mysql_interface_master" {
   branch         = github_repository.ucfs_claimant_api_mysql_interface.default_branch
   repository     = github_repository.ucfs_claimant_api_mysql_interface.name

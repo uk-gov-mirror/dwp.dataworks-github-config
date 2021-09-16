@@ -24,6 +24,12 @@ resource "github_team_repository" "aws_terraform_tag_check_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "aws_terraform_tag_check-admin" {
+  repository = github_repository.aws_terraform_tag_check.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "aws_terraform_tag_check_master" {
   branch         = github_repository.aws_terraform_tag_check.default_branch
   repository     = github_repository.aws_terraform_tag_check.name

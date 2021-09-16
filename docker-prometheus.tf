@@ -25,6 +25,12 @@ resource "github_team_repository" "docker_prometheus_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker_prometheus-admin" {
+  repository = github_repository.docker_prometheus.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker_prometheus_master" {
   branch         = github_repository.docker_prometheus.default_branch
   repository     = github_repository.docker_prometheus.name

@@ -29,6 +29,12 @@ resource "github_team_repository" "aws_emr_template_repository_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "aws_emr_template_repository_admin" {
+  repository = github_repository.aws_emr_template_repository.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "aws_emr_template_repository_master" {
   branch         = github_repository.aws_emr_template_repository.default_branch
   repository     = github_repository.aws_emr_template_repository.name

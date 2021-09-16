@@ -19,6 +19,12 @@ resource "github_team_repository" "terraform-aws-ses-notification-service-datawo
   permission = "push"
 }
 
+resource "github_team_repository" "terraform-aws-ses-notification-service-admin" {
+  repository = github_repository.terraform-aws-ses-notification-service.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "terraform-aws-ses-notification-service-master" {
   branch         = github_repository.terraform-aws-ses-notification-service.default_branch
   repository     = github_repository.terraform-aws-ses-notification-service.name

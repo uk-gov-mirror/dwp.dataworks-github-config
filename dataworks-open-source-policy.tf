@@ -19,6 +19,12 @@ resource "github_team_repository" "dataworks-open-source-policy-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks-open-source-policy-admin" {
+  repository = github_repository.dataworks-open-source-policy.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks-open-source-policy-master" {
   branch         = github_repository.dataworks-open-source-policy.default_branch
   repository     = github_repository.dataworks-open-source-policy.name

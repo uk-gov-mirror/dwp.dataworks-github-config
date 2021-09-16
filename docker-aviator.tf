@@ -24,6 +24,12 @@ resource "github_team_repository" "docker_aviator_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker_aviator-admin" {
+  repository = github_repository.docker_aviator.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker_aviator_master" {
   branch         = github_repository.docker_aviator.default_branch
   repository     = github_repository.docker_aviator.name

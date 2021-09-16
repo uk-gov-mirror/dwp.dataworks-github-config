@@ -24,6 +24,12 @@ resource "github_team_repository" "terraform_aws_waf" {
   permission = "push"
 }
 
+resource "github_team_repository" "terraform_aws_waf-admin" {
+  repository = github_repository.terraform_aws_waf.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "terraform_aws_waf_master" {
   branch         = github_repository.terraform_aws_waf.default_branch
   repository     = github_repository.terraform_aws_waf.name

@@ -19,6 +19,12 @@ resource "github_team_repository" "aws-sns-to-ses-mailer-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "aws-sns-to-ses-mailer-admin" {
+  repository = github_repository.aws-sns-to-ses-mailer.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "aws-sns-to-ses-mailer-master" {
   branch         = github_repository.aws-sns-to-ses-mailer.default_branch
   repository     = github_repository.aws-sns-to-ses-mailer.name

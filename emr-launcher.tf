@@ -19,6 +19,12 @@ resource "github_team_repository" "emr-launcher_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "emr-launcher-admin" {
+  repository = github_repository.emr-launcher.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "emr-launcher_master" {
   branch         = github_repository.emr-launcher.default_branch
   repository     = github_repository.emr-launcher.name

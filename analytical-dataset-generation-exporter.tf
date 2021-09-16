@@ -24,6 +24,12 @@ resource "github_team_repository" "analytical_dataset_generation_exporter_datawo
   permission = "push"
 }
 
+resource "github_team_repository" "analytical_dataset_generation_exporter-admin" {
+  repository = github_repository.analytical_dataset_generation_exporter.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "analytical_dataset_generation_exporter_master" {
   branch         = github_repository.analytical_dataset_generation_exporter.default_branch
   repository     = github_repository.analytical_dataset_generation_exporter.name

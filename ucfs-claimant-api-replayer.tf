@@ -24,6 +24,12 @@ resource "github_team_repository" "ucfs_claimant_api_replayer_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "ucfs_claimant_api_replayer-admin" {
+  repository = github_repository.ucfs_claimant_api_replayer.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "ucfs_claimant_api_replayer_master" {
   branch         = github_repository.ucfs_claimant_api_replayer.default_branch
   repository     = github_repository.ucfs_claimant_api_replayer.name

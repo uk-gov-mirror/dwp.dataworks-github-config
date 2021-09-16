@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_athena_reconciliation_launcher_data
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_athena_reconciliation_launcher-admin" {
+  repository = github_repository.dataworks_athena_reconciliation_launcher.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_athena_reconciliation_launcher_master" {
   branch         = github_repository.dataworks_athena_reconciliation_launcher.default_branch
   repository     = github_repository.dataworks_athena_reconciliation_launcher.name

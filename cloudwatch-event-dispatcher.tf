@@ -19,6 +19,12 @@ resource "github_team_repository" "cloudwatch-event-dispatcher-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "cloudwatch-event-dispatcher-admin" {
+  repository = github_repository.cloudwatch-event-dispatcher.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "cloudwatch-event-dispatcher-master" {
   branch         = github_repository.cloudwatch-event-dispatcher.default_branch
   repository     = github_repository.cloudwatch-event-dispatcher.name

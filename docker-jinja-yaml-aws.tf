@@ -19,6 +19,12 @@ resource "github_team_repository" "docker-jinja-yaml-aws-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker-jinja-yaml-aws-admin" {
+  repository = github_repository.docker-jinja-yaml-aws.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker-jinja-yaml-aws-master" {
   branch         = github_repository.docker-jinja-yaml-aws.default_branch
   repository     = github_repository.docker-jinja-yaml-aws.name

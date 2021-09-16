@@ -28,6 +28,12 @@ resource "github_team_repository" "dataworks_kafka_reconciliation_infrastructure
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_kafka_reconciliation_infrastructure_admin" {
+  repository = github_repository.dataworks_kafka_reconciliation_infrastructure.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_kafka_reconciliation_infrastructure_master" {
   branch         = github_repository.dataworks_kafka_reconciliation_infrastructure.default_branch
   repository     = github_repository.dataworks_kafka_reconciliation_infrastructure.name

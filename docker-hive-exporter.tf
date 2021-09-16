@@ -24,6 +24,12 @@ resource "github_team_repository" "hive_exporter_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "hive_exporter-admin" {
+  repository = github_repository.hive_exporter.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "hive_exporter_master" {
   branch         = github_repository.hive_exporter.default_branch
   repository     = github_repository.hive_exporter.name

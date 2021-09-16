@@ -20,6 +20,12 @@ resource "github_team_repository" "aws-analytical-dataset-generation_dataworks" 
   permission = "push"
 }
 
+resource "github_team_repository" "aws-analytical-dataset-generation-admin" {
+  repository = github_repository.aws-analytical-dataset-generation.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "aws-analytical-dataset-generation_master" {
   branch         = github_repository.aws-analytical-dataset-generation.default_branch
   repository     = github_repository.aws-analytical-dataset-generation.name

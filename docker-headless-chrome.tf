@@ -19,6 +19,12 @@ resource "github_team_repository" "docker-headless-chrome-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker-headless-chrome-admin" {
+  repository = github_repository.docker-headless-chrome.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker-headless-chrome-master" {
   branch         = github_repository.docker-headless-chrome.default_branch
   repository     = github_repository.docker-headless-chrome.name

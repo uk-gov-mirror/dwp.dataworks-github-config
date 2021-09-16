@@ -24,6 +24,12 @@ resource "github_team_repository" "kafka_to_hbase_reconciliation_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "kafka_to_hbase_reconciliation-admin" {
+  repository = github_repository.kafka_to_hbase_reconciliation.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "kafka_to_hbase_reconciliation_master" {
   branch         = github_repository.kafka_to_hbase_reconciliation.default_branch
   repository     = github_repository.kafka_to_hbase_reconciliation.name

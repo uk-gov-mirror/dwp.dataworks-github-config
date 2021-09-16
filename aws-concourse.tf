@@ -19,6 +19,12 @@ resource "github_team_repository" "aws-concourse-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "aws-concourse-admin" {
+  repository = github_repository.aws-concourse.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "aws-concourse-master" {
   branch         = github_repository.aws-concourse.default_branch
   repository     = github_repository.aws-concourse.name

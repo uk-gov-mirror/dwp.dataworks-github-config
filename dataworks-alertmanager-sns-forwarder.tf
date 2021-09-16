@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_alertmanager_sns_forwarder_datawork
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_alertmanager_sns_forwarder-admin" {
+  repository = github_repository.dataworks_alertmanager_sns_forwarder.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_alertmanager_sns_forwarder_master" {
   branch         = github_repository.dataworks_alertmanager_sns_forwarder.default_branch
   repository     = github_repository.dataworks_alertmanager_sns_forwarder.name

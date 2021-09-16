@@ -19,6 +19,12 @@ resource "github_team_repository" "dataworks_admin_utils_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks-admin-utils-admin" {
+  repository = github_repository.dataworks-admin-utils.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_admin_utils_master" {
   branch         = github_repository.dataworks-admin-utils.default_branch
   repository     = github_repository.dataworks-admin-utils.name

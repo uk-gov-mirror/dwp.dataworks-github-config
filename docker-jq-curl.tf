@@ -20,6 +20,12 @@ resource "github_team_repository" "docker-jq-curl-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker-jq-curl-admin" {
+  repository = github_repository.docker-jq-curl.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker-jq-curl-master" {
   branch         = github_repository.docker-jq-curl.default_branch
   repository     = github_repository.docker-jq-curl.name

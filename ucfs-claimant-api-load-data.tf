@@ -19,6 +19,12 @@ resource "github_team_repository" "ucfs-claimant-api-load-data_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "ucfs-claimant-api-load-data-admin" {
+  repository = github_repository.ucfs-claimant-api-load-data.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "ucfs-claimant-api-load-data_master" {
   branch         = github_repository.ucfs-claimant-api-load-data.default_branch
   repository     = github_repository.ucfs-claimant-api-load-data.name

@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_behavioural_framework_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_behavioural_framework-admin" {
+  repository = github_repository.dataworks_behavioural_framework.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_behavioural_framework_master" {
   branch         = github_repository.dataworks_behavioural_framework.default_branch
   repository     = github_repository.dataworks_behavioural_framework.name

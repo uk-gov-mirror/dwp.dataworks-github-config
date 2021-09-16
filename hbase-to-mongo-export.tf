@@ -19,6 +19,12 @@ resource "github_team_repository" "hbase-to-mongo-export-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "hbase-to-mongo-export-admin" {
+  repository = github_repository.hbase-to-mongo-export.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "hbase-to-mongo-export-master" {
   branch         = github_repository.hbase-to-mongo-export.default_branch
   repository     = github_repository.hbase-to-mongo-export.name

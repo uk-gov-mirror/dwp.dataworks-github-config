@@ -19,6 +19,12 @@ resource "github_team_repository" "hardened-guac-chrome-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "hardened-guac-chrome-admin" {
+  repository = github_repository.hardened-guac-chrome.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "hardened-guac-chrome-master" {
   branch         = github_repository.hardened-guac-chrome.default_branch
   repository     = github_repository.hardened-guac-chrome.name

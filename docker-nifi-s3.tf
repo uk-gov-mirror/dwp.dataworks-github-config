@@ -19,6 +19,12 @@ resource "github_team_repository" "docker-nifi-s3-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker-nifi-s3-admin" {
+  repository = github_repository.docker-nifi-s3.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker-nifi-s3-master" {
   branch         = github_repository.docker-nifi-s3.default_branch
   repository     = github_repository.docker-nifi-s3.name

@@ -24,6 +24,12 @@ resource "github_team_repository" "aws_transmute_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "aws_transmute-admin" {
+  repository = github_repository.aws_transmute.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "aws_transmute_master" {
   branch         = github_repository.aws_transmute.default_branch
   repository     = github_repository.aws_transmute.name

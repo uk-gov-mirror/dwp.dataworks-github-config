@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_kafka_reconciliation_results_verifi
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_kafka_reconciliation_results_verifier-admin" {
+  repository = github_repository.dataworks_kafka_reconciliation_results_verifier.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_kafka_reconciliation_results_verifier_master" {
   branch         = github_repository.dataworks_kafka_reconciliation_results_verifier.default_branch
   repository     = github_repository.dataworks_kafka_reconciliation_results_verifier.name

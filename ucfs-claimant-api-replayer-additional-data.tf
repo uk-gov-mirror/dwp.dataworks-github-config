@@ -24,6 +24,12 @@ resource "github_team_repository" "ucfs_claimant_api_replayer_mismatch_handler_d
   permission = "push"
 }
 
+resource "github_team_repository" "ucfs_claimant_api_replayer_mismatch_handler-admin" {
+  repository = github_repository.ucfs_claimant_api_replayer_mismatch_handler.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "ucfs_claimant_api_replayer_mismatch_handler_master" {
   branch         = github_repository.ucfs_claimant_api_replayer_mismatch_handler.default_branch
   repository     = github_repository.ucfs_claimant_api_replayer_mismatch_handler.name

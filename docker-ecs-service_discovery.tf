@@ -24,6 +24,12 @@ resource "github_team_repository" "docker_ecs_service_discovery_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker_ecs_service_discovery-admin" {
+  repository = github_repository.docker_ecs_service_discovery.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker_ecs_service_discovery_master" {
   branch         = github_repository.docker_ecs_service_discovery.default_branch
   repository     = github_repository.docker_ecs_service_discovery.name

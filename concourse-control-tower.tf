@@ -19,6 +19,12 @@ resource "github_team_repository" "concourse-control-tower-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "concourse-control-tower-admin" {
+  repository = github_repository.concourse-control-tower.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "concourse-control-tower-master" {
   branch         = github_repository.concourse-control-tower.default_branch
   repository     = github_repository.concourse-control-tower.name

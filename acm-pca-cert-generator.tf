@@ -19,6 +19,12 @@ resource "github_team_repository" "acm-pca-cert-generator-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "acm-pca-cert-generator-admin" {
+  repository = github_repository.acm-pca-cert-generator.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "acm-pca-cert-generator-master" {
   branch         = github_repository.acm-pca-cert-generator.default_branch
   repository     = github_repository.acm-pca-cert-generator.name

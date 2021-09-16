@@ -18,6 +18,12 @@ resource "github_team_repository" "docker-jupyterhub-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "docker-jupyterhub-admin" {
+  repository = github_repository.docker-jupyterhub.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "docker-jupyterhub-master" {
   branch         = github_repository.docker-jupyterhub.default_branch
   repository     = github_repository.docker-jupyterhub.name

@@ -24,6 +24,12 @@ resource "github_team_repository" "kafka_queue_trawler_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "kafka_queue_trawler-admin" {
+  repository = github_repository.kafka_queue_trawler.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "kafka_queue_trawler_master" {
   branch         = github_repository.kafka_queue_trawler.default_branch
   repository     = github_repository.kafka_queue_trawler.name

@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_snapshot_sender_status_checker_data
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_snapshot_sender_status_checker-admin" {
+  repository = github_repository.dataworks_snapshot_sender_status_checker.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_snapshot_sender_status_checker_master" {
   branch         = github_repository.dataworks_snapshot_sender_status_checker.default_branch
   repository     = github_repository.dataworks_snapshot_sender_status_checker.name

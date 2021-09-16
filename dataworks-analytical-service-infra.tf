@@ -19,6 +19,12 @@ resource "github_team_repository" "dataworks-analytical-service-infra_dataworks"
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks-analytical-service-infra-admin" {
+  repository = github_repository.dataworks-analytical-service-infra.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks-analytical-service-infra_master" {
   branch         = github_repository.dataworks-analytical-service-infra.default_branch
   repository     = github_repository.dataworks-analytical-service-infra.name

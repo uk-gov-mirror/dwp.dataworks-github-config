@@ -19,6 +19,12 @@ resource "github_team_repository" "dataworks-common-logging-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks-common-logging-admin" {
+  repository = github_repository.dataworks-common-logging.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks-common-logging-master" {
   branch         = github_repository.dataworks-common-logging.default_branch
   repository     = github_repository.dataworks-common-logging.name

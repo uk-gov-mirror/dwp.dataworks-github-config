@@ -19,6 +19,12 @@ resource "github_team_repository" "data-key-service-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "data-key-service-admin" {
+  repository = github_repository.data-key-service.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "data-key-service-master" {
   branch         = github_repository.data-key-service.default_branch
   repository     = github_repository.data-key-service.name

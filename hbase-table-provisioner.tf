@@ -24,6 +24,12 @@ resource "github_team_repository" "hbase_table_provisioner_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "hbase_table_provisioner-admin" {
+  repository = github_repository.hbase_table_provisioner.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "hbase_table_provisioner_master" {
   branch         = github_repository.hbase_table_provisioner.default_branch
   repository     = github_repository.hbase_table_provisioner.name

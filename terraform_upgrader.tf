@@ -24,6 +24,12 @@ resource "github_team_repository" "terraform_upgrader_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "terraform_upgrader-admin" {
+  repository = github_repository.terraform_upgrader.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "terraform_upgrader_master" {
   branch         = github_repository.terraform_upgrader.default_branch
   repository     = github_repository.terraform_upgrader.name

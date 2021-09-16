@@ -28,6 +28,12 @@ resource "github_team_repository" "aws_cyi_infrastructure_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "aws_cyi_infrastructure_admin" {
+  repository = github_repository.aws_cyi_infrastructure.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "aws_cyi_infrastructure_master" {
   branch         = github_repository.aws_cyi_infrastructure.default_branch
   repository     = github_repository.aws_cyi_infrastructure.name

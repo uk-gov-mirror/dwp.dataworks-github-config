@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_batch_job_handler_dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_batch_job_handler-admin" {
+  repository = github_repository.dataworks_batch_job_handler.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_batch_job_handler_master" {
   branch         = github_repository.dataworks_batch_job_handler.default_branch
   repository     = github_repository.dataworks_batch_job_handler.name

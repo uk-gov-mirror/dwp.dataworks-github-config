@@ -24,6 +24,12 @@ resource "github_team_repository" "dataworks_corporate_storage_coalescence_dataw
   permission = "push"
 }
 
+resource "github_team_repository" "dataworks_corporate_storage_coalescence-admin" {
+  repository = github_repository.dataworks_corporate_storage_coalescence.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "dataworks_corporate_storage_coalescence_master" {
   branch         = github_repository.dataworks_corporate_storage_coalescence.default_branch
   repository     = github_repository.dataworks_corporate_storage_coalescence.name

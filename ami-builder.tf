@@ -19,6 +19,12 @@ resource "github_team_repository" "ami-builder-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "ami-builder-admin" {
+  repository = github_repository.ami-builder.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "ami-builder-master" {
   branch         = github_repository.ami-builder.default_branch
   repository     = github_repository.ami-builder.name

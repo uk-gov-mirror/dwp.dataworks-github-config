@@ -20,6 +20,12 @@ resource "github_team_repository" "ssm-parameter-store-dataworks" {
   permission = "push"
 }
 
+resource "github_team_repository" "ssm-parameter-store-admin" {
+  repository = github_repository.ssm-parameter-store.name
+  team_id    = github_team.dataworks_admins.id
+  permission = "admin"
+}
+
 resource "github_branch_protection" "ssm-parameter-store-master" {
   branch         = github_repository.ssm-parameter-store.default_branch
   repository     = github_repository.ssm-parameter-store.name
