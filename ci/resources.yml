@@ -32,4 +32,4 @@ resources:
       repository: terraform
       tag: ((dataworks.terraform_13_version))
       aws_region: ((dataworks.aws_region))
-      aws_role_arn: arn:aws:iam::((dataworks.aws_management_acc)):role/ci
+      aws_role_arn: arn:aws:iam::((aws_account.management)):role/ci
