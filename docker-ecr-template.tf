@@ -88,7 +88,7 @@ resource "github_actions_secret" "dev_docker_ecr_template_access_session_token" 
   plaintext_value = var.gha_dev_docker_ecr_template.session_token
 }
 
-resource "github_actions_secret" "dev_aws_account" {
+resource "github_actions_secret" "dev_docker_ecr_template_aws_account" {
   repository      = github_repository.docker_ecr_template.name
   secret_name     = "DEV_AWS_ACCOUNT"
   plaintext_value = var.gha_dev_docker_ecr_template.account
@@ -112,7 +112,7 @@ resource "github_actions_secret" "docker_ecr_template_access_session_token" {
   plaintext_value = var.gha_docker_ecr_template.session_token
 }
 
-resource "github_actions_secret" "aws_account" {
+resource "github_actions_secret" "docker_ecr_template_aws_account" {
   repository      = github_repository.docker_ecr_template.name
   secret_name     = "AWS_ACCOUNT"
   plaintext_value = var.gha_docker_ecr_template.account
