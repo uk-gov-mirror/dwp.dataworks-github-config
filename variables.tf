@@ -88,7 +88,6 @@ variable "gha_dev_ecr" {
     session_token     = "default"
     account           = "default"
   }
-  sensitive = true
 }
 
 variable "gha_ecr" {
@@ -105,5 +104,4 @@ variable "gha_ecr" {
     session_token     = "default"
     account           = "default"
   }
-  sensitive = true
 }
