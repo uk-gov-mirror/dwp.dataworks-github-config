@@ -14,7 +14,7 @@ resource "github_repository" "example" {
 
   template {
     owner      = var.github_organization
-    repository = "dataworks-repo-template-docker-ecr"
+    repository = "docker-ecr-template"
   }
 }
 
