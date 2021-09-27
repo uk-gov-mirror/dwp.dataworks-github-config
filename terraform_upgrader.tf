@@ -37,7 +37,6 @@ resource "github_branch_protection" "terraform_upgrader_master" {
 
   required_status_checks {
     strict   = true
-    contexts = ["docker-build-and-scan"]
   }
 
   required_pull_request_reviews {
