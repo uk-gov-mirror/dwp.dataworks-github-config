@@ -132,3 +132,9 @@ resource "github_actions_secret" "docker_ecr_ap_base_image_aws_account" {
   secret_name     = "ECR_AWS_ACCOUNT"
   plaintext_value = var.gha_ecr.account
 }
+
+resource "github_actions_secret" "docker_ecr_ap_base_image_requirements" {
+  repository      = github_repository.docker_ecr_ap_base_image.name
+  secret_name     = "ECR_REQUIREMENTS"
+  plaintext_value = "default"
+}
