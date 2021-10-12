@@ -1,7 +1,7 @@
 resource "github_repository" "docker_ecr_ap_base_image" {
-  name                   = "docker-ecr-ap-base-image"
-  description            = "Repo for the base image used for AP"
-  auto_init              = false
+  name        = "docker-ecr-ap-base-image"
+  description = "Repo for the base image used for AP"
+  auto_init   = false
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
@@ -36,7 +36,7 @@ resource "github_branch_protection" "docker_ecr_ap_base_image_master" {
   enforce_admins = false
 
   required_status_checks {
-    strict = true
+    strict   = true
     contexts = ["docker-build-and-scan"]
   }
 
