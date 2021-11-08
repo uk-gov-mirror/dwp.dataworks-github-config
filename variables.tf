@@ -124,3 +124,14 @@ variable "docker_ecr_ap_python_image_gha_dockerfile" {
   default     = "default"
 }
 
+variable "docker_ecr_ap_r_image_gha_requirements" {
+  type        = string
+  description = "requirements.txt for Docker AP R image"
+  default     = "default"
+}
+
+variable "docker_ecr_ap_r_image_gha_dockerfile" {
+  type        = string
+  description = "Dockerfile for Docker AP R image"
+  default     = "default"
+}
