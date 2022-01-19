@@ -90,3 +90,9 @@ resource "github_actions_secret" "analytical_env_terraform_13_version" {
   plaintext_value = var.terraform_13_version
 }
 
+resource "github_actions_secret" "analytical_env_terraform_14_version" {
+  repository      = github_repository.aws-analytical-env.name
+  secret_name     = "TERRAFORM_14_VERSION"
+  plaintext_value = var.terraform_14_version
+}
+

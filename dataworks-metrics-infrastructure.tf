@@ -85,3 +85,9 @@ resource "github_actions_secret" "dataworks_metrics_infrastructure_terraform_13_
   secret_name     = "TERRAFORM_13_VERSION"
   plaintext_value = var.terraform_13_version
 }
+
+resource "github_actions_secret" "dataworks_metrics_infrastructure_terraform_14_version" {
+  repository      = github_repository.dataworks_metrics_infrastructure.name
+  secret_name     = "TERRAFORM_14_VERSION"
+  plaintext_value = var.terraform_14_version
+}

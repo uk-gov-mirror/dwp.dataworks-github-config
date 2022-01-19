@@ -102,3 +102,9 @@ resource "github_actions_secret" "orchestration_service_terraform_13_version" {
   secret_name     = "TERRAFORM_13_VERSION"
   plaintext_value = var.terraform_13_version
 }
+
+resource "github_actions_secret" "orchestration_service_terraform_14_version" {
+  repository      = github_repository.orchestration-service.name
+  secret_name     = "TERRAFORM_14_VERSION"
+  plaintext_value = var.terraform_14_version
+}

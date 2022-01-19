@@ -1,5 +1,5 @@
 terraform {
-  required_version = "{{terraform.terraform_13_version}}"
+  required_version = "{{terraform.terraform_14_version}}"
 
   backend "s3" {
     bucket         = "{{terraform.state_file_bucket}}"
@@ -9,6 +9,16 @@ terraform {
     kms_key_id     = "arn:aws:kms:eu-west-1:{{terraform.state_file_account}}:key/{{terraform.state_file_kms_key}}"
     dynamodb_table = "remote_state_locks"
   }
+
+  required_providers {
+    aws = {
+      version = "~> 3.1"
+    }
+
+    github = {
+      version = "~> 2.6.1"
+    }
+  } 
 }
 
 locals {
@@ -30,7 +40,6 @@ variable "region" {
 }
 
 provider "aws" {
-  version = "~> 3.1"
   region  = var.region
 
   assume_role {

@@ -83,6 +83,12 @@ resource "github_actions_secret" "aws_concourse_terraform_13_version" {
   plaintext_value = var.terraform_13_version
 }
 
+resource "github_actions_secret" "aws_concourse_terraform_14_version" {
+  repository      = github_repository.aws-concourse.name
+  secret_name     = "TERRAFORM_14_VERSION"
+  plaintext_value = var.terraform_14_version
+}
+
 resource "github_actions_secret" "aws_acc_mgmt_dev" {
   repository      = github_repository.aws-concourse.name
   secret_name     = "AWS_GHA_ACC_MGMT_DEV"
