@@ -1,6 +1,6 @@
 resource "github_repository" "docker_ecr_ap_training_image" {
   name        = "docker-ecr-ap-training-image"
-  description = "Repo for the sagemaker training image"
+  description = "Repo for the training image"
   auto_init   = false
 
   allow_merge_commit     = false
