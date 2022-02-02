@@ -146,9 +146,3 @@ variable "docker_ecr_ap_training_image_gha_requirements" {
   description = "environment.yaml/requirements.txt for training image"
   default     = "default"
 }
-
-variable "docker_ecr_ap_training_image_gha_dockerfile" {
-  type        = string
-  description = "Dockerfile for training image"
-  default     = "default"
-}
