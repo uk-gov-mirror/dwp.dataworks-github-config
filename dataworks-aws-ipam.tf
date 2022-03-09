@@ -1,5 +1,5 @@
 locals {
-  dataworks_aws_ipam_pipeline_name = "dataworks_aws_ipam"
+  dataworks_aws_ipam_pipeline_name = "dataworks-aws-ipam"
 }
 
 resource "github_repository" "dataworks_aws_ipam" {
