@@ -39,6 +39,7 @@ After the repo has been created you need to do the follwoing:
 Repo names should avoid using any technology within its name, incase the technology changes which would lead to confusion.
 Infrastructure repos should be prefixed with `dataworks-aws`.
 Application repos should not be prefixed with `dataworks-aws`.
+Terraform module repos should be prefixed with `terraform-aws` and `terraform-aws-dataworks` where the repo is specific to an application within DataWorks.
 
 # Notes
 
