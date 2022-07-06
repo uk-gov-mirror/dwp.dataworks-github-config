@@ -4,7 +4,7 @@ resource "github_repository" "terraform-aws-dataworks-htme" {
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
-  default_branch         = "master"
+  default_branch         = "main"
   has_issues             = true
   topics                 = concat(local.common_topics, local.aws_topics)
 
