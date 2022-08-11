@@ -37,6 +37,7 @@ resource "github_branch_protection" "terraform-aws-dataworks-htme-master" {
   required_pull_request_reviews {
     dismiss_stale_reviews      = true
     require_code_owner_reviews = true
+    pull_request_bypassers     = [var.github_username]
   }
 }
 
