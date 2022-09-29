@@ -56,6 +56,7 @@ def main():
     config_data['terraform_12_version'] = json.loads(dataworks_sensitive['SecretBinary'])["terraform_12_version"]
     config_data['terraform_13_version'] = json.loads(dataworks_sensitive['SecretBinary'])["terraform_13_version"]
     config_data['terraform_14_version'] = json.loads(dataworks_sensitive['SecretBinary'])["terraform_14_version"]
+    config_data['terraform_version'] = json.loads(dataworks_sensitive['SecretBinary'])["terraform_version"]
     config_data['slack_webhook_url'] = json.loads(dataworks_sensitive['SecretBinary'])["slack_webhook_url"]
     config_data['gha_aws_concourse_access_key_id'] = json.loads(dataworks_secret['SecretBinary'])["gha_aws_concourse_access_key_id"]
     config_data['gha_aws_concourse_secret_access_key'] = json.loads(dataworks_secret['SecretBinary'])["gha_aws_concourse_secret_access_key"]

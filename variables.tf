@@ -66,6 +66,11 @@ variable "terraform_14_version" {
   description = "The current version of tf14"
 }
 
+variable "terraform_version" {
+  type        = string
+  description = "The current version of tf"
+}
+
 variable "github_webhook_token" {
   type        = string
   description = "GitHub token to auth with CI"

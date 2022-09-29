@@ -74,7 +74,7 @@ resource "github_actions_secret" "aws_role_mgmt" {
 resource "github_actions_secret" "aws_concourse_terraform_version" {
   repository      = github_repository.aws-concourse.name
   secret_name     = "TERRAFORM_VERSION"
-  plaintext_value = var.terraform_12_version
+  plaintext_value = var.terraform_version
 }
 
 resource "github_actions_secret" "aws_concourse_terraform_13_version" {

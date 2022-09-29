@@ -94,7 +94,7 @@ resource "github_actions_secret" "orchestration-service-slack-webhook" {
 resource "github_actions_secret" "orchestration_service_terraform_version" {
   repository      = github_repository.orchestration-service.name
   secret_name     = "TERRAFORM_VERSION"
-  plaintext_value = var.terraform_12_version
+  plaintext_value = var.terraform_version
 }
 
 resource "github_actions_secret" "orchestration_service_terraform_13_version" {
