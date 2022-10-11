@@ -44,6 +44,7 @@ jobs:
           TF_VAR_terraform_12_version: ((dataworks.terraform_12_version))
           TF_VAR_terraform_13_version: ((dataworks.terraform_13_version))
           TF_VAR_terraform_14_version: ((dataworks.terraform_14_version))
+          TF_VAR_terraform_version: ((dataworks.terraform_version))
         input_mapping:
           dataworks-github-config: dataworks-github-config-pr
         on_failure:
