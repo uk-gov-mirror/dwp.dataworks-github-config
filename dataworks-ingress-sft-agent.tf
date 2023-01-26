@@ -90,6 +90,3 @@ resource "github_actions_secret" "dataworks_ingress_sft_agent_github_username" {
   secret_name     = "CI_GITHUB_USERNAME"
   plaintext_value = var.github_username
 }
-
-
-

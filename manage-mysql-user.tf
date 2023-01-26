@@ -65,3 +65,20 @@ resource "github_actions_secret" "manage-mysql-user_github_token" {
   plaintext_value = var.github_token
 }
 
+resource "github_actions_secret" "manage-mysql-user_dockerhubpassword" {
+  repository      = github_repository.manage-mysql-user.name
+  secret_name     = "DOCKERHUB_PASSWORD"
+  plaintext_value = var.dockerhub_password
+}
+
+resource "github_actions_secret" "manage-mysql-user_dockerhub_username" {
+  repository      = github_repository.manage-mysql-user.name
+  secret_name     = "DOCKERHUB_USERNAME"
+  plaintext_value = var.dockerhub_username
+}
+
+resource "github_actions_secret" "manage-mysql-user_snyk_token" {
+  repository      = github_repository.manage-mysql-user.name
+  secret_name     = "SNYK_TOKEN"
+  plaintext_value = var.snyk_token
+}

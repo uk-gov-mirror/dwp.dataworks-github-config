@@ -47,3 +47,20 @@ resource "github_issue_label" "docker-ruby-rspec-aws-sdk" {
   repository = github_repository.docker-ruby-rspec-aws-sdk.name
 }
 
+resource "github_actions_secret" "docker-ruby-rspec-aws-sdk_dockerhub_password" {
+  repository      = github_repository.docker-ruby-rspec-aws-sdk.name
+  secret_name     = "DOCKERHUB_PASSWORD"
+  plaintext_value = var.dockerhub_password
+}
+
+resource "github_actions_secret" "docker-ruby-rspec-aws-sdk_dockerhub_username" {
+  repository      = github_repository.docker-ruby-rspec-aws-sdk.name
+  secret_name     = "DOCKERHUB_USERNAME"
+  plaintext_value = var.dockerhub_username
+}
+
+resource "github_actions_secret" "docker-ruby-rspec-aws-sdk_snyk_token" {
+  repository      = github_repository.docker-ruby-rspec-aws-sdk.name
+  secret_name     = "SNYK_TOKEN"
+  plaintext_value = var.snyk_token
+}

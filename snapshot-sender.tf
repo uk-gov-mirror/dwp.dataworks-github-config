@@ -47,3 +47,20 @@ resource "github_issue_label" "snapshot-sender" {
   repository = github_repository.snapshot-sender.name
 }
 
+resource "github_actions_secret" "snapshot-sender_dockerhubpassword" {
+  repository      = github_repository.snapshot-sender.name
+  secret_name     = "DOCKERHUB_PASSWORD"
+  plaintext_value = var.dockerhub_password
+}
+
+resource "github_actions_secret" "snapshot-sender_dockerhub_username" {
+  repository      = github_repository.snapshot-sender.name
+  secret_name     = "DOCKERHUB_USERNAME"
+  plaintext_value = var.dockerhub_username
+}
+
+resource "github_actions_secret" "snapshot-sender_snyk_token" {
+  repository      = github_repository.snapshot-sender.name
+  secret_name     = "SNYK_TOKEN"
+  plaintext_value = var.snyk_token
+}
