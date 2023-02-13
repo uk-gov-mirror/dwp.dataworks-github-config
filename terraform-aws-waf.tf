@@ -1,3 +1,7 @@
+locals { 
+  terraform_aws_waf_pipeline_name = "terraform-aws-waf"
+}
+
 resource "github_repository" "terraform_aws_waf" {
   name        = "terraform-aws-waf"
   description = "A Terraform module to create an AWS Classic Regional WAF with consistent features"
@@ -50,6 +54,26 @@ resource "github_issue_label" "terraform_aws_waf" {
   color      = each.value.colour
   name       = each.value.name
   repository = github_repository.terraform_aws_waf.name
+}
+
+resource "github_repository_webhook" "terraform_aws_waf" {
+  repository = github_repository.terraform_aws_waf.name
+  events     = ["push"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_waf_pipeline_name}/resources/${github_repository.terraform_aws_waf.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
+
+resource "github_repository_webhook" "terraform_aws_waf_pr" {
+  repository = github_repository.terraform_aws_waf.name
+  events     = ["pull_request"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_waf_pipeline_name}/resources/${github_repository.terraform_aws_waf.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
 }
 
 resource "null_resource" "terraform_aws_waf" {
