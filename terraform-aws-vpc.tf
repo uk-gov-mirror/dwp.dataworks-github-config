@@ -1,3 +1,6 @@
+locals { 
+  terraform_aws_vpc_pipeline_name = "terraform-aws-vpc"
+}
 resource "github_repository" "terraform-aws-vpc" {
   name        = "terraform-aws-vpc"
   description = "A Terraform module to create an AWS VPC with consistent features"
@@ -63,4 +66,24 @@ resource "github_actions_secret" "terraform-aws-vpc_snyk_token" {
   repository      = github_repository.terraform-aws-vpc.name
   secret_name     = "SNYK_TOKEN"
   plaintext_value = var.snyk_token
+}
+
+resource "github_repository_webhook" "terraform-aws-vpc" {
+  repository = github_repository.terraform-aws-vpc.name
+  events     = ["push"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_vpc_pipeline_name}/resources/${github_repository.terraform-aws-vpc.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
+
+resource "github_repository_webhook" "terraform-aws-vpc-pr" {
+  repository = github_repository.terraform-aws-vpc.name
+  events     = ["pull_request"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_vpc_pipeline_name}/resources/${github_repository.terraform-aws-vpc.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
 }
