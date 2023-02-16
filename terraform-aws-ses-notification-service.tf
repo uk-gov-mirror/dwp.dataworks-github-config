@@ -1,3 +1,6 @@
+locals { 
+  terraform_aws_ses_notification_service_pipeline_name = "terraform-aws-ses-notification-service"
+}
 resource "github_repository" "terraform-aws-ses-notification-service" {
   name        = "terraform-aws-ses-notification-service"
   description = "Terraform module that creates a service to recieve notifications and distrubute emails via AWS SES"
@@ -47,3 +50,22 @@ resource "github_issue_label" "terraform-aws-ses-notification-service" {
   repository = github_repository.terraform-aws-ses-notification-service.name
 }
 
+resource "github_repository_webhook" "terraform-aws-ses-notification-service" {
+  repository = github_repository.terraform-aws-ses-notification-service.name
+  events     = ["push"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_ses_notification_service_pipeline_name}/resources/${github_repository.terraform-aws-ses-notification-service.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
+
+resource "github_repository_webhook" "terraform-aws-ses-notification-service-pr" {
+  repository = github_repository.terraform-aws-ses-notification-service.name
+  events     = ["pull_request"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_ses_notification_service_pipeline_name}/resources/${github_repository.terraform-aws-ses-notification-service.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
