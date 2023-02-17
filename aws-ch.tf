@@ -40,7 +40,7 @@ resource "github_branch_protection" "aws_ch_master" {
   enforce_admins = true
 
   required_status_checks {
-    strict = true
+    strict   = true
     contexts = ["concourse-ci/status"]
   }
 

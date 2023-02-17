@@ -36,7 +36,7 @@ resource "github_branch_protection" "cert_exporter_master" {
   enforce_admins = true
 
   required_status_checks {
-    strict   = true
+    strict = true
   }
 
   required_pull_request_reviews {

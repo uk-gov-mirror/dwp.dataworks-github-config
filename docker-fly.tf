@@ -1,7 +1,7 @@
 resource "github_repository" "fly" {
-  name             = "fly"
-  description      = "Container image with Concourse Fly and AWS CLI"
-  auto_init        = false
+  name        = "fly"
+  description = "Container image with Concourse Fly and AWS CLI"
+  auto_init   = false
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
@@ -13,7 +13,7 @@ resource "github_repository" "fly" {
   }
 
   template {
-    owner = var.github_organization
+    owner      = var.github_organization
     repository = "dataworks-repo-template-docker"
   }
 }

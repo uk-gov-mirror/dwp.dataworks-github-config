@@ -1,7 +1,7 @@
 resource "github_repository" "docker_poc_gha_ecr" {
-  name             = "docker-poc-gha-ecr"
-  description      = "A proof of concept repository for building a docker image in GHA and pushing to ECR with secure STS credentials"
-  auto_init        = false
+  name        = "docker-poc-gha-ecr"
+  description = "A proof of concept repository for building a docker image in GHA and pushing to ECR with secure STS credentials"
+  auto_init   = false
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
@@ -13,7 +13,7 @@ resource "github_repository" "docker_poc_gha_ecr" {
   }
 
   template {
-    owner = var.github_organization
+    owner      = var.github_organization
     repository = "dataworks-repo-template-docker"
   }
 }

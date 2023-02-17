@@ -1,4 +1,4 @@
-locals { 
+locals {
   terraform_aws_ses_notification_service_pipeline_name = "terraform-aws-ses-notification-service"
 }
 resource "github_repository" "terraform-aws-ses-notification-service" {

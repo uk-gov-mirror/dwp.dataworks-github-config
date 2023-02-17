@@ -1,4 +1,4 @@
-locals { 
+locals {
   terraform_aws_vpc_pipeline_name = "terraform-aws-vpc"
 }
 resource "github_repository" "terraform-aws-vpc" {

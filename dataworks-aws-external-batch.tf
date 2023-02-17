@@ -3,9 +3,9 @@ locals {
 }
 
 resource "github_repository" "dataworks_aws_external_batch" {
-  name             = "dataworks-aws-external-batch"
-  description      = "This repo is for Dataworks AWS external batch cluster"
-  auto_init        = false
+  name        = "dataworks-aws-external-batch"
+  description = "This repo is for Dataworks AWS external batch cluster"
+  auto_init   = false
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
@@ -17,7 +17,7 @@ resource "github_repository" "dataworks_aws_external_batch" {
   }
 
   template {
-    owner = var.github_organization
+    owner      = var.github_organization
     repository = "dataworks-repo-template-terraform"
   }
 }
@@ -40,7 +40,7 @@ resource "github_branch_protection" "dataworks_aws_external_batch_master" {
   enforce_admins = false
 
   required_status_checks {
-    strict = true
+    strict   = true
     contexts = ["concourse-ci/status"]
   }
 

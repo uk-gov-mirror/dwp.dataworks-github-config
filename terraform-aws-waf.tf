@@ -1,4 +1,4 @@
-locals { 
+locals {
   terraform_aws_waf_pipeline_name = "terraform-aws-waf"
 }
 

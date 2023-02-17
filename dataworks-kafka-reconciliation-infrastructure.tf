@@ -3,9 +3,9 @@ locals {
 }
 
 resource "github_repository" "dataworks_kafka_reconciliation_infrastructure" {
-  name             = "dataworks-kafka-reconciliation-infrastructure"
-  description      = "Infrastructure repository for kafka reconciliation related tasks"
-  auto_init        = false
+  name        = "dataworks-kafka-reconciliation-infrastructure"
+  description = "Infrastructure repository for kafka reconciliation related tasks"
+  auto_init   = false
 
   allow_merge_commit     = false
   delete_branch_on_merge = true
@@ -17,7 +17,7 @@ resource "github_repository" "dataworks_kafka_reconciliation_infrastructure" {
   }
 
   template {
-    owner = var.github_organization
+    owner      = var.github_organization
     repository = "dataworks-repo-template-terraform"
   }
 }
@@ -40,7 +40,7 @@ resource "github_branch_protection" "dataworks_kafka_reconciliation_infrastructu
   enforce_admins = false
 
   required_status_checks {
-    strict = true
+    strict   = true
     contexts = ["concourse-ci/status"]
   }
 
