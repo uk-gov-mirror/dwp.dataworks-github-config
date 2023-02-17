@@ -43,6 +43,22 @@ resource "github_branch_protection" "terraform-aws-ses-notification-service-mast
   }
 }
 
+resource "github_branch_protection" "terraform-aws-ses-notification-service-test" {
+  repository     = github_repository.terraform-aws-ses-notification-service.name
+  branch         = "test"
+  enforce_admins = true
+
+  required_status_checks {
+    strict = true
+  }
+
+  required_pull_request_reviews {
+    dismiss_stale_reviews      = true
+    require_code_owner_reviews = true
+  }
+}
+
+
 resource "github_issue_label" "terraform-aws-ses-notification-service" {
   for_each   = { for common_label in local.common_labels : common_label.name => common_label }
   color      = each.value.colour

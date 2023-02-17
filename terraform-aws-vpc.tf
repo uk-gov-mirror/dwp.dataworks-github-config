@@ -43,6 +43,21 @@ resource "github_branch_protection" "terraform-aws-vpc-master" {
   }
 }
 
+resource "github_branch_protection" "terraform-aws-vpc-test" {
+  repository     = github_repository.terraform-aws-vpc.name
+  branch         = "test"
+  enforce_admins = true
+
+  required_status_checks {
+    strict = true
+  }
+
+  required_pull_request_reviews {
+    dismiss_stale_reviews      = true
+    require_code_owner_reviews = true
+  }
+}
+
 resource "github_issue_label" "terraform-aws-vpc" {
   for_each   = { for common_label in local.common_labels : common_label.name => common_label }
   color      = each.value.colour
