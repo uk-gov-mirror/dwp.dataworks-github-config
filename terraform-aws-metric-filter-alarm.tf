@@ -44,7 +44,7 @@ resource "github_branch_protection" "terraform-aws-metric-filter-alarm-master" {
 }
 
 resource "github_branch_protection" "terraform-aws-metric-filter-alarm-test" {
-  repository_id  = github_repository.terraform-aws-vpc.node_id
+  repository_id  = github_repository.terraform-aws-metric-filter-alarm.node_id
   pattern        = "test"
   enforce_admins = true
 
