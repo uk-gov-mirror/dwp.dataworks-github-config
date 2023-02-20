@@ -35,8 +35,8 @@ resource "github_team_repository" "dataworks_aws_bgdc_interface_admin" {
 }
 
 resource "github_branch_protection" "dataworks_aws_bgdc_interface_master" {
-  branch         = github_repository.dataworks_aws_bgdc_interface.default_branch
-  repository     = github_repository.dataworks_aws_bgdc_interface.name
+  pattern        = github_repository.dataworks_aws_bgdc_interface.default_branch
+  repository_id  = github_repository.dataworks_aws_bgdc_interface.node_id
   enforce_admins = true
 
   required_status_checks {

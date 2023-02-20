@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_development_tools-admin" {
 }
 
 resource "github_branch_protection" "dataworks_development_tools_master" {
-  branch         = github_repository.dataworks_development_tools.default_branch
-  repository     = github_repository.dataworks_development_tools.name
+  pattern        = github_repository.dataworks_development_tools.default_branch
+  repository_id  = github_repository.dataworks_development_tools.node_id
   enforce_admins = true
 
   required_status_checks {

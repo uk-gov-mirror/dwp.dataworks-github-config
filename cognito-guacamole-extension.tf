@@ -26,8 +26,8 @@ resource "github_team_repository" "cognito-guacamole-extension-admin" {
 }
 
 resource "github_branch_protection" "cognito-guacamole-extension-master" {
-  branch         = github_repository.cognito-guacamole-extension.default_branch
-  repository     = github_repository.cognito-guacamole-extension.name
+  pattern        = github_repository.cognito-guacamole-extension.default_branch
+  repository_id  = github_repository.cognito-guacamole-extension.node_id
   enforce_admins = true
 
   required_status_checks {

@@ -26,8 +26,8 @@ resource "github_team_repository" "emr-launcher-admin" {
 }
 
 resource "github_branch_protection" "emr-launcher_master" {
-  branch         = github_repository.emr-launcher.default_branch
-  repository     = github_repository.emr-launcher.name
+  pattern        = github_repository.emr-launcher.default_branch
+  repository_id  = github_repository.emr-launcher.node_id
   enforce_admins = true
 
   required_status_checks {

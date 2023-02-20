@@ -29,8 +29,8 @@ resource "github_team_repository" "terraform-aws-ses-notification-service-admin"
 }
 
 resource "github_branch_protection" "terraform-aws-ses-notification-service-master" {
-  branch         = github_repository.terraform-aws-ses-notification-service.default_branch
-  repository     = github_repository.terraform-aws-ses-notification-service.name
+  pattern        = github_repository.terraform-aws-ses-notification-service.default_branch
+  repository_id  = github_repository.terraform-aws-ses-notification-service.node_id
   enforce_admins = true
 
   required_status_checks {
@@ -44,8 +44,8 @@ resource "github_branch_protection" "terraform-aws-ses-notification-service-mast
 }
 
 resource "github_branch_protection" "terraform-aws-ses-notification-service-test" {
-  repository     = github_repository.terraform-aws-ses-notification-service.name
-  branch         = "test"
+  repository_id  = github_repository.terraform-aws-ses-notification-service.node_id
+  pattern        = "test"
   enforce_admins = true
 
   required_status_checks {

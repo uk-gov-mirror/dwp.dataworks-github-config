@@ -26,8 +26,8 @@ resource "github_team_repository" "aws-cloudwatch-alerting-admin" {
 }
 
 resource "github_branch_protection" "aws-cloudwatch-alerting-master" {
-  branch         = github_repository.aws-cloudwatch-alerting.default_branch
-  repository     = github_repository.aws-cloudwatch-alerting.name
+  pattern        = github_repository.aws-cloudwatch-alerting.default_branch
+  repository_id  = github_repository.aws-cloudwatch-alerting.node_id
   enforce_admins = true
 
   required_status_checks {

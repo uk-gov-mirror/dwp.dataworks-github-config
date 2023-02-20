@@ -31,8 +31,8 @@ resource "github_team_repository" "ucfs_claimant_api_replayer_mismatch_handler-a
 }
 
 resource "github_branch_protection" "ucfs_claimant_api_replayer_mismatch_handler_master" {
-  branch         = github_repository.ucfs_claimant_api_replayer_mismatch_handler.default_branch
-  repository     = github_repository.ucfs_claimant_api_replayer_mismatch_handler.name
+  pattern        = github_repository.ucfs_claimant_api_replayer_mismatch_handler.default_branch
+  repository_id  = github_repository.ucfs_claimant_api_replayer_mismatch_handler.node_id
   enforce_admins = true
 
   required_status_checks {

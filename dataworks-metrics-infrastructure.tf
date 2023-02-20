@@ -30,8 +30,8 @@ resource "github_team_repository" "dataworks_metrics_infrastructure_admin" {
 }
 
 resource "github_branch_protection" "dataworks_metrics_infrastructure_master" {
-  branch         = github_repository.dataworks_metrics_infrastructure.default_branch
-  repository     = github_repository.dataworks_metrics_infrastructure.name
+  pattern        = github_repository.dataworks_metrics_infrastructure.default_branch
+  repository_id  = github_repository.dataworks_metrics_infrastructure.node_id
   enforce_admins = true
 
   required_status_checks {

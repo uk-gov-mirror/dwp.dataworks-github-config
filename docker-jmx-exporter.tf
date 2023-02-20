@@ -31,8 +31,8 @@ resource "github_team_repository" "jmx_exporter-admin" {
 }
 
 resource "github_branch_protection" "jmx_exporter_master" {
-  branch         = github_repository.jmx_exporter.default_branch
-  repository     = github_repository.jmx_exporter.name
+  pattern        = github_repository.jmx_exporter.default_branch
+  repository_id  = github_repository.jmx_exporter.node_id
   enforce_admins = true
 
   required_status_checks {

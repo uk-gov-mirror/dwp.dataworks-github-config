@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_kafka_reconciliation-admin" {
 }
 
 resource "github_branch_protection" "dataworks_kafka_reconciliation_master" {
-  branch         = github_repository.dataworks_kafka_reconciliation.default_branch
-  repository     = github_repository.dataworks_kafka_reconciliation.name
+  pattern        = github_repository.dataworks_kafka_reconciliation.default_branch
+  repository_id  = github_repository.dataworks_kafka_reconciliation.node_id
   enforce_admins = true
 
   required_status_checks {

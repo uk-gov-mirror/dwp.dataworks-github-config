@@ -26,8 +26,8 @@ resource "github_team_repository" "dataworks_emr_relauncher-admin" {
 }
 
 resource "github_branch_protection" "dataworks_emr_relauncher_master" {
-  branch         = github_repository.dataworks_emr_relauncher.default_branch
-  repository     = github_repository.dataworks_emr_relauncher.name
+  pattern        = github_repository.dataworks_emr_relauncher.default_branch
+  repository_id  = github_repository.dataworks_emr_relauncher.node_id
   enforce_admins = true
 
   required_status_checks {

@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_aws_glue_launcher-admin" {
 }
 
 resource "github_branch_protection" "dataworks_aws_glue_launcher_master" {
-  branch         = github_repository.dataworks_aws_glue_launcher.default_branch
-  repository     = github_repository.dataworks_aws_glue_launcher.name
+  pattern        = github_repository.dataworks_aws_glue_launcher.default_branch
+  repository_id  = github_repository.dataworks_aws_glue_launcher.node_id
   enforce_admins = false
 
   required_status_checks {

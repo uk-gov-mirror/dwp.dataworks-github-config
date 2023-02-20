@@ -30,8 +30,8 @@ resource "github_team_repository" "aws-pdm-dataset-generation-admin" {
 }
 
 resource "github_branch_protection" "aws-pdm-dataset-generation_master" {
-  branch         = github_repository.aws-pdm-dataset-generation.default_branch
-  repository     = github_repository.aws-pdm-dataset-generation.name
+  pattern        = github_repository.aws-pdm-dataset-generation.default_branch
+  repository_id  = github_repository.aws-pdm-dataset-generation.node_id
   enforce_admins = true
 
   required_status_checks {

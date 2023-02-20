@@ -31,8 +31,8 @@ resource "github_team_repository" "docker_ecr_template-admin" {
 }
 
 resource "github_branch_protection" "docker_ecr_template_master" {
-  branch         = github_repository.docker_ecr_template.default_branch
-  repository     = github_repository.docker_ecr_template.name
+  pattern        = github_repository.docker_ecr_template.default_branch
+  repository_id  = github_repository.docker_ecr_template.node_id
   enforce_admins = true
 
   required_status_checks {

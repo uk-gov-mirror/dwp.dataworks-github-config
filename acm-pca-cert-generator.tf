@@ -26,8 +26,8 @@ resource "github_team_repository" "acm-pca-cert-generator-admin" {
 }
 
 resource "github_branch_protection" "acm-pca-cert-generator-master" {
-  branch         = github_repository.acm-pca-cert-generator.default_branch
-  repository     = github_repository.acm-pca-cert-generator.name
+  pattern        = github_repository.acm-pca-cert-generator.default_branch
+  repository_id  = github_repository.acm-pca-cert-generator.node_id
   enforce_admins = true
 
   required_status_checks {

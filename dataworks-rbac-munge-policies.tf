@@ -35,8 +35,8 @@ resource "github_team_repository" "dataworks_rbac_munge_policies_admin" {
 }
 
 resource "github_branch_protection" "dataworks_rbac_munge_policies_master" {
-  branch         = github_repository.dataworks_rbac_munge_policies.default_branch
-  repository     = github_repository.dataworks_rbac_munge_policies.name
+  pattern        = github_repository.dataworks_rbac_munge_policies.default_branch
+  repository_id  = github_repository.dataworks_rbac_munge_policies.node_id
   enforce_admins = true
 
   required_status_checks {

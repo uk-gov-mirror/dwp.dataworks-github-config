@@ -30,8 +30,8 @@ resource "github_team_repository" "emr-encryption-materials-provider-admin" {
 }
 
 resource "github_branch_protection" "emr-encryption-materials-provider-master" {
-  branch         = github_repository.emr-encryption-materials-provider.default_branch
-  repository     = github_repository.emr-encryption-materials-provider.name
+  pattern        = github_repository.emr-encryption-materials-provider.default_branch
+  repository_id  = github_repository.emr-encryption-materials-provider.node_id
   enforce_admins = true
 
   required_status_checks {

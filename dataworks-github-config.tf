@@ -26,8 +26,8 @@ resource "github_team_repository" "dataworks-github-config-admin" {
 }
 
 resource "github_branch_protection" "dataworks-github-config-master" {
-  branch         = github_repository.dataworks-github-config.default_branch
-  repository     = github_repository.dataworks-github-config.name
+  pattern        = github_repository.dataworks-github-config.default_branch
+  repository_id  = github_repository.dataworks-github-config.node_id
   enforce_admins = true
 
   required_status_checks {

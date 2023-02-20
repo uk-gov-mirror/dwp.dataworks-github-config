@@ -29,8 +29,8 @@ resource "github_team_repository" "terraform-aws-vpc-admin" {
 }
 
 resource "github_branch_protection" "terraform-aws-vpc-master" {
-  branch         = github_repository.terraform-aws-vpc.default_branch
-  repository     = github_repository.terraform-aws-vpc.name
+  pattern        = github_repository.terraform-aws-vpc.default_branch
+  repository_id  = github_repository.terraform-aws-vpc.node_id
   enforce_admins = true
 
   required_status_checks {
@@ -44,8 +44,8 @@ resource "github_branch_protection" "terraform-aws-vpc-master" {
 }
 
 resource "github_branch_protection" "terraform-aws-vpc-test" {
-  repository     = github_repository.terraform-aws-vpc.name
-  branch         = "test"
+  repository_id  = github_repository.terraform-aws-vpc.node_id
+  pattern        = "test"
   enforce_admins = true
 
   required_status_checks {

@@ -26,8 +26,8 @@ resource "github_team_repository" "docker-ruby-rspec-aws-sdk-admin" {
 }
 
 resource "github_branch_protection" "docker-ruby-rspec-aws-sdk-master" {
-  branch         = github_repository.docker-ruby-rspec-aws-sdk.default_branch
-  repository     = github_repository.docker-ruby-rspec-aws-sdk.name
+  pattern        = github_repository.docker-ruby-rspec-aws-sdk.default_branch
+  repository_id  = github_repository.docker-ruby-rspec-aws-sdk.node_id
   enforce_admins = true
 
   required_status_checks {

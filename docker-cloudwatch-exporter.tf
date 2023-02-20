@@ -31,8 +31,8 @@ resource "github_team_repository" "cloudwatch_exporter-admin" {
 }
 
 resource "github_branch_protection" "cloudwatch_exporter_master" {
-  branch         = github_repository.cloudwatch_exporter.default_branch
-  repository     = github_repository.cloudwatch_exporter.name
+  pattern        = github_repository.cloudwatch_exporter.default_branch
+  repository_id  = github_repository.cloudwatch_exporter.node_id
   enforce_admins = true
 
   required_status_checks {

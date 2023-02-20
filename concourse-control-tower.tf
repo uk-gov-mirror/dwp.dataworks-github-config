@@ -26,8 +26,8 @@ resource "github_team_repository" "concourse-control-tower-admin" {
 }
 
 resource "github_branch_protection" "concourse-control-tower-master" {
-  branch         = github_repository.concourse-control-tower.default_branch
-  repository     = github_repository.concourse-control-tower.name
+  pattern        = github_repository.concourse-control-tower.default_branch
+  repository_id  = github_repository.concourse-control-tower.node_id
   enforce_admins = true
 
   required_status_checks {

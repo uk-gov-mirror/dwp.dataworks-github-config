@@ -31,8 +31,8 @@ resource "github_team_repository" "packer-admin" {
 }
 
 resource "github_branch_protection" "packer_master" {
-  branch         = github_repository.packer.default_branch
-  repository     = github_repository.packer.name
+  pattern        = github_repository.packer.default_branch
+  repository_id  = github_repository.packer.node_id
   enforce_admins = true
 
   required_status_checks {

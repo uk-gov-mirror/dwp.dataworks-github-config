@@ -35,8 +35,8 @@ resource "github_team_repository" "aws_cyi_infrastructure_admin" {
 }
 
 resource "github_branch_protection" "aws_cyi_infrastructure_master" {
-  branch         = github_repository.aws_cyi_infrastructure.default_branch
-  repository     = github_repository.aws_cyi_infrastructure.name
+  pattern        = github_repository.aws_cyi_infrastructure.default_branch
+  repository_id  = github_repository.aws_cyi_infrastructure.node_id
   enforce_admins = false
 
   required_status_checks {

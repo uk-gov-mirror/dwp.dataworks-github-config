@@ -31,8 +31,8 @@ resource "github_team_repository" "kafka_to_hbase_reconciliation-admin" {
 }
 
 resource "github_branch_protection" "kafka_to_hbase_reconciliation_master" {
-  branch         = github_repository.kafka_to_hbase_reconciliation.default_branch
-  repository     = github_repository.kafka_to_hbase_reconciliation.name
+  pattern        = github_repository.kafka_to_hbase_reconciliation.default_branch
+  repository_id  = github_repository.kafka_to_hbase_reconciliation.node_id
   enforce_admins = true
 
   required_status_checks {

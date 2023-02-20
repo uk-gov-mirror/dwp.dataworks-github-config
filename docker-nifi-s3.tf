@@ -26,8 +26,8 @@ resource "github_team_repository" "docker-nifi-s3-admin" {
 }
 
 resource "github_branch_protection" "docker-nifi-s3-master" {
-  branch         = github_repository.docker-nifi-s3.default_branch
-  repository     = github_repository.docker-nifi-s3.name
+  pattern        = github_repository.docker-nifi-s3.default_branch
+  repository_id  = github_repository.docker-nifi-s3.node_id
   enforce_admins = true
 
   required_status_checks {

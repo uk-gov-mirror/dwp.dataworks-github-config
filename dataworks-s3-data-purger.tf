@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_s3_data_purger-admin" {
 }
 
 resource "github_branch_protection" "dataworks_s3_data_purger_master" {
-  branch         = github_repository.dataworks_s3_data_purger.default_branch
-  repository     = github_repository.dataworks_s3_data_purger.name
+  pattern        = github_repository.dataworks_s3_data_purger.default_branch
+  repository_id  = github_repository.dataworks_s3_data_purger.node_id
   enforce_admins = true
 
   required_status_checks {

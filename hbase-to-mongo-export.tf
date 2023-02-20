@@ -26,8 +26,8 @@ resource "github_team_repository" "hbase-to-mongo-export-admin" {
 }
 
 resource "github_branch_protection" "hbase-to-mongo-export-master" {
-  branch         = github_repository.hbase-to-mongo-export.default_branch
-  repository     = github_repository.hbase-to-mongo-export.name
+  pattern        = github_repository.hbase-to-mongo-export.default_branch
+  repository_id  = github_repository.hbase-to-mongo-export.node_id
   enforce_admins = true
 
   required_status_checks {

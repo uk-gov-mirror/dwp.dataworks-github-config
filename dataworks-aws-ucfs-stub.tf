@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_aws_ucfs_stub-admin" {
 }
 
 resource "github_branch_protection" "dataworks_aws_ucfs_stub_master" {
-  branch         = github_repository.dataworks_aws_ucfs_stub.default_branch
-  repository     = github_repository.dataworks_aws_ucfs_stub.name
+  pattern        = github_repository.dataworks_aws_ucfs_stub.default_branch
+  repository_id  = github_repository.dataworks_aws_ucfs_stub.node_id
   enforce_admins = true
 
   required_status_checks {

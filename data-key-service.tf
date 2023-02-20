@@ -26,8 +26,8 @@ resource "github_team_repository" "data-key-service-admin" {
 }
 
 resource "github_branch_protection" "data-key-service-master" {
-  branch         = github_repository.data-key-service.default_branch
-  repository     = github_repository.data-key-service.name
+  pattern        = github_repository.data-key-service.default_branch
+  repository_id  = github_repository.data-key-service.node_id
   enforce_admins = true
 
   required_status_checks {

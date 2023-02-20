@@ -26,8 +26,8 @@ resource "github_team_repository" "kafka-to-hbase-admin" {
 }
 
 resource "github_branch_protection" "kafka-to-hbase-master" {
-  branch         = github_repository.kafka-to-hbase.default_branch
-  repository     = github_repository.kafka-to-hbase.name
+  pattern        = github_repository.kafka-to-hbase.default_branch
+  repository_id  = github_repository.kafka-to-hbase.node_id
   enforce_admins = true
 
   required_status_checks {

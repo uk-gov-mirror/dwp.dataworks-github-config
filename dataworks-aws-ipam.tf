@@ -35,8 +35,8 @@ resource "github_team_repository" "dataworks_aws_ipam-admin" {
 }
 
 resource "github_branch_protection" "dataworks_aws_ipam_master" {
-  branch         = github_repository.dataworks_aws_ipam.default_branch
-  repository     = github_repository.dataworks_aws_ipam.name
+  pattern        = github_repository.dataworks_aws_ipam.default_branch
+  repository_id  = github_repository.dataworks_aws_ipam.node_id
   enforce_admins = false
 
   required_status_checks {

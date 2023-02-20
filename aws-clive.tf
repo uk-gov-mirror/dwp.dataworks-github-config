@@ -35,8 +35,8 @@ resource "github_team_repository" "aws_clive_admin" {
 }
 
 resource "github_branch_protection" "aws_clive_master" {
-  branch         = github_repository.aws_clive.default_branch
-  repository     = github_repository.aws_clive.name
+  pattern        = github_repository.aws_clive.default_branch
+  repository_id  = github_repository.aws_clive.node_id
   enforce_admins = true
 
   required_status_checks {

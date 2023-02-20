@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_hbase_import-admin" {
 }
 
 resource "github_branch_protection" "dataworks_hbase_import_master" {
-  branch         = github_repository.dataworks_hbase_import.default_branch
-  repository     = github_repository.dataworks_hbase_import.name
+  pattern        = github_repository.dataworks_hbase_import.default_branch
+  repository_id  = github_repository.dataworks_hbase_import.node_id
   enforce_admins = true
 
   required_status_checks {

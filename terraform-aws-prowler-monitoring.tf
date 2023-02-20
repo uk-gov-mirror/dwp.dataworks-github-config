@@ -26,8 +26,8 @@ resource "github_team_repository" "terraform-aws-prowler-monitoring-admin" {
 }
 
 resource "github_branch_protection" "terraform-aws-prowler-monitoring-master" {
-  branch         = github_repository.terraform-aws-prowler-monitoring.default_branch
-  repository     = github_repository.terraform-aws-prowler-monitoring.name
+  pattern        = github_repository.terraform-aws-prowler-monitoring.default_branch
+  repository_id  = github_repository.terraform-aws-prowler-monitoring.node_id
   enforce_admins = true
 
   required_status_checks {

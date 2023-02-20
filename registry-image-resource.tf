@@ -26,8 +26,8 @@ resource "github_team_repository" "registry-image-resource-admin" {
 }
 
 resource "github_branch_protection" "registry-image-resource-master" {
-  branch         = github_repository.registry-image-resource.default_branch
-  repository     = github_repository.registry-image-resource.name
+  pattern        = github_repository.registry-image-resource.default_branch
+  repository_id  = github_repository.registry-image-resource.node_id
   enforce_admins = true
 
   required_status_checks {

@@ -31,8 +31,8 @@ resource "github_team_repository" "cert_retriever-admin" {
 }
 
 resource "github_branch_protection" "cert_retriever_master" {
-  branch         = github_repository.cert_retriever.default_branch
-  repository     = github_repository.cert_retriever.name
+  pattern        = github_repository.cert_retriever.default_branch
+  repository_id  = github_repository.cert_retriever.node_id
   enforce_admins = true
 
   required_status_checks {

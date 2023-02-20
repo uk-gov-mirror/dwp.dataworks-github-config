@@ -26,8 +26,8 @@ resource "github_team_repository" "aws-concourse-admin" {
 }
 
 resource "github_branch_protection" "aws-concourse-master" {
-  branch         = github_repository.aws-concourse.default_branch
-  repository     = github_repository.aws-concourse.name
+  pattern        = github_repository.aws-concourse.default_branch
+  repository_id  = github_repository.aws-concourse.node_id
   enforce_admins = true
 
   required_status_checks {

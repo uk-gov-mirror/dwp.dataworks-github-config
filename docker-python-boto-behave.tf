@@ -26,8 +26,8 @@ resource "github_team_repository" "docker-python-boto-behave-admin" {
 }
 
 resource "github_branch_protection" "docker-python-boto-behave-master" {
-  branch         = github_repository.docker-python-boto-behave.default_branch
-  repository     = github_repository.docker-python-boto-behave.name
+  pattern        = github_repository.docker-python-boto-behave.default_branch
+  repository_id  = github_repository.docker-python-boto-behave.node_id
   enforce_admins = true
 
   required_status_checks {

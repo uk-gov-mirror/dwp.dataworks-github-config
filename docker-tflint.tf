@@ -31,8 +31,8 @@ resource "github_team_repository" "docker_tflint-admin" {
 }
 
 resource "github_branch_protection" "docker_tflint_master" {
-  branch         = github_repository.docker_tflint.default_branch
-  repository     = github_repository.docker_tflint.name
+  pattern        = github_repository.docker_tflint.default_branch
+  repository_id  = github_repository.docker_tflint.node_id
   enforce_admins = true
 
   required_status_checks {

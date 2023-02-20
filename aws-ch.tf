@@ -35,8 +35,8 @@ resource "github_team_repository" "aws_ch_admin" {
 }
 
 resource "github_branch_protection" "aws_ch_master" {
-  branch         = github_repository.aws_ch.default_branch
-  repository     = github_repository.aws_ch.name
+  pattern        = github_repository.aws_ch.default_branch
+  repository_id  = github_repository.aws_ch.node_id
   enforce_admins = true
 
   required_status_checks {

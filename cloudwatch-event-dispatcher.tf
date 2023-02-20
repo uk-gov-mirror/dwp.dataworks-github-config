@@ -26,8 +26,8 @@ resource "github_team_repository" "cloudwatch-event-dispatcher-admin" {
 }
 
 resource "github_branch_protection" "cloudwatch-event-dispatcher-master" {
-  branch         = github_repository.cloudwatch-event-dispatcher.default_branch
-  repository     = github_repository.cloudwatch-event-dispatcher.name
+  pattern        = github_repository.cloudwatch-event-dispatcher.default_branch
+  repository_id  = github_repository.cloudwatch-event-dispatcher.node_id
   enforce_admins = true
 
   required_status_checks {

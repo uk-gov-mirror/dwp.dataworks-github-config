@@ -35,8 +35,8 @@ resource "github_team_repository" "terraform_aws_waf-admin" {
 }
 
 resource "github_branch_protection" "terraform_aws_waf_master" {
-  branch         = github_repository.terraform_aws_waf.default_branch
-  repository     = github_repository.terraform_aws_waf.name
+  pattern        = github_repository.terraform_aws_waf.default_branch
+  repository_id  = github_repository.terraform_aws_waf.node_id
   enforce_admins = true
 
   required_status_checks {
@@ -50,8 +50,8 @@ resource "github_branch_protection" "terraform_aws_waf_master" {
 }
 
 resource "github_branch_protection" "terraform-aws-waf-test" {
-  repository     = github_repository.terraform_aws_waf.name
-  branch         = "test"
+  repository_id  = github_repository.terraform_aws_waf.node_id
+  pattern        = "test"
   enforce_admins = true
 
   required_status_checks {

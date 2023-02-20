@@ -26,8 +26,8 @@ resource "github_team_repository" "configure-confluent-kafka-consumer-admin" {
 }
 
 resource "github_branch_protection" "configure-confluent-kafka-consumer-master" {
-  branch         = github_repository.configure-confluent-kafka-consumer.default_branch
-  repository     = github_repository.configure-confluent-kafka-consumer.name
+  pattern        = github_repository.configure-confluent-kafka-consumer.default_branch
+  repository_id  = github_repository.configure-confluent-kafka-consumer.node_id
   enforce_admins = true
 
   required_status_checks {

@@ -27,8 +27,8 @@ resource "github_team_repository" "docker-jq-curl-admin" {
 }
 
 resource "github_branch_protection" "docker-jq-curl-master" {
-  branch         = github_repository.docker-jq-curl.default_branch
-  repository     = github_repository.docker-jq-curl.name
+  pattern        = github_repository.docker-jq-curl.default_branch
+  repository_id  = github_repository.docker-jq-curl.node_id
   enforce_admins = true
 
   required_status_checks {

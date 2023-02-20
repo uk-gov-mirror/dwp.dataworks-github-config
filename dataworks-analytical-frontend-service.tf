@@ -30,8 +30,8 @@ resource "github_team_repository" "frontend-service-admin" {
 }
 
 resource "github_branch_protection" "frontend-service-master" {
-  branch         = github_repository.frontend-service.default_branch
-  repository     = github_repository.frontend-service.name
+  pattern        = github_repository.frontend-service.default_branch
+  repository_id  = github_repository.frontend-service.node_id
   enforce_admins = true
 
   required_status_checks {

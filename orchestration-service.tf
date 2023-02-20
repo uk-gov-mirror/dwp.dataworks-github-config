@@ -26,8 +26,8 @@ resource "github_team_repository" "orchestration-service-admin" {
 }
 
 resource "github_branch_protection" "orchestration-service-master" {
-  branch         = github_repository.orchestration-service.default_branch
-  repository     = github_repository.orchestration-service.name
+  pattern        = github_repository.orchestration-service.default_branch
+  repository_id  = github_repository.orchestration-service.node_id
   enforce_admins = true
 
   required_status_checks {

@@ -31,8 +31,8 @@ resource "github_team_repository" "hive_exporter-admin" {
 }
 
 resource "github_branch_protection" "hive_exporter_master" {
-  branch         = github_repository.hive_exporter.default_branch
-  repository     = github_repository.hive_exporter.name
+  pattern        = github_repository.hive_exporter.default_branch
+  repository_id  = github_repository.hive_exporter.node_id
   enforce_admins = true
 
   required_status_checks {

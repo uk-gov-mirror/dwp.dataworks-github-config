@@ -31,8 +31,8 @@ resource "github_team_repository" "analytical_env_hive_custom_auth-admin" {
 }
 
 resource "github_branch_protection" "analytical_env_hive_custom_auth_master" {
-  branch         = github_repository.analytical_env_hive_custom_auth.default_branch
-  repository     = github_repository.analytical_env_hive_custom_auth.name
+  pattern        = github_repository.analytical_env_hive_custom_auth.default_branch
+  repository_id  = github_repository.analytical_env_hive_custom_auth.node_id
   enforce_admins = true
 
   required_status_checks {

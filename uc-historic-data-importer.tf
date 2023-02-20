@@ -26,8 +26,8 @@ resource "github_team_repository" "uc-historic-data-importer-admin" {
 }
 
 resource "github_branch_protection" "uc-historic-data-importer-master" {
-  branch         = github_repository.uc-historic-data-importer.default_branch
-  repository     = github_repository.uc-historic-data-importer.name
+  pattern        = github_repository.uc-historic-data-importer.default_branch
+  repository_id  = github_repository.uc-historic-data-importer.node_id
   enforce_admins = true
 
   required_status_checks {

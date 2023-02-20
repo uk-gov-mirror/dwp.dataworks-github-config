@@ -27,8 +27,8 @@ resource "github_team_repository" "aws-analytical-dataset-generation-admin" {
 }
 
 resource "github_branch_protection" "aws-analytical-dataset-generation_master" {
-  branch         = github_repository.aws-analytical-dataset-generation.default_branch
-  repository     = github_repository.aws-analytical-dataset-generation.name
+  pattern        = github_repository.aws-analytical-dataset-generation.default_branch
+  repository_id  = github_repository.aws-analytical-dataset-generation.node_id
   enforce_admins = true
 
   required_status_checks {

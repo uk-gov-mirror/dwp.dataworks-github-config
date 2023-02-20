@@ -31,8 +31,8 @@ resource "github_team_repository" "docker_ecr_ap_r_image-admin" {
 }
 
 resource "github_branch_protection" "docker_ecr_ap_r_image_master" {
-  branch         = github_repository.docker_ecr_ap_r_image.default_branch
-  repository     = github_repository.docker_ecr_ap_r_image.name
+  pattern        = github_repository.docker_ecr_ap_r_image.default_branch
+  repository_id  = github_repository.docker_ecr_ap_r_image.node_id
   enforce_admins = false
 
   required_status_checks {

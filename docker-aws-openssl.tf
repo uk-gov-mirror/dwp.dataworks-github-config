@@ -26,8 +26,8 @@ resource "github_team_repository" "docker-aws-openssl-admin" {
 }
 
 resource "github_branch_protection" "docker-aws-openssl-master" {
-  branch         = github_repository.docker-aws-openssl.default_branch
-  repository     = github_repository.docker-aws-openssl.name
+  pattern        = github_repository.docker-aws-openssl.default_branch
+  repository_id  = github_repository.docker-aws-openssl.node_id
   enforce_admins = true
 
   required_status_checks {

@@ -31,8 +31,8 @@ resource "github_team_repository" "all-terra-tools-docker-admin" {
 }
 
 resource "github_branch_protection" "all-terra-tools-docker-main" {
-  branch         = github_repository.all-terra-tools-docker.default_branch
-  repository     = github_repository.all-terra-tools-docker.name
+  pattern        = github_repository.all-terra-tools-docker.default_branch
+  repository_id  = github_repository.all-terra-tools-docker.node_id
   enforce_admins = true
 
   required_status_checks {

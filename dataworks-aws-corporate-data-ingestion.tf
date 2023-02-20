@@ -35,8 +35,8 @@ resource "github_team_repository" "dataworks_aws_corporate_data_ingestion_admin"
 }
 
 resource "github_branch_protection" "dataworks_aws_corporate_data_ingestion_master" {
-  branch         = github_repository.dataworks_aws_corporate_data_ingestion.default_branch
-  repository     = github_repository.dataworks_aws_corporate_data_ingestion.name
+  pattern        = github_repository.dataworks_aws_corporate_data_ingestion.default_branch
+  repository_id  = github_repository.dataworks_aws_corporate_data_ingestion.node_id
   enforce_admins = false
 
   required_status_checks {

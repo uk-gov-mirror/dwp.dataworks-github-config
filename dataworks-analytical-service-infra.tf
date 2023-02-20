@@ -26,8 +26,8 @@ resource "github_team_repository" "dataworks-analytical-service-infra-admin" {
 }
 
 resource "github_branch_protection" "dataworks-analytical-service-infra_master" {
-  branch         = github_repository.dataworks-analytical-service-infra.default_branch
-  repository     = github_repository.dataworks-analytical-service-infra.name
+  pattern        = github_repository.dataworks-analytical-service-infra.default_branch
+  repository_id  = github_repository.dataworks-analytical-service-infra.node_id
   enforce_admins = true
 
   required_status_checks {

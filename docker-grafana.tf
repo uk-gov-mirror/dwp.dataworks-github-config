@@ -31,8 +31,8 @@ resource "github_team_repository" "docker_grafana-admin" {
 }
 
 resource "github_branch_protection" "docker_grafana_master" {
-  branch         = github_repository.docker_grafana.default_branch
-  repository     = github_repository.docker_grafana.name
+  pattern        = github_repository.docker_grafana.default_branch
+  repository_id  = github_repository.docker_grafana.node_id
   enforce_admins = true
 
   required_status_checks {

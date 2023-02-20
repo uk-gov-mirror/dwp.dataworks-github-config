@@ -31,8 +31,8 @@ resource "github_team_repository" "cert_exporter-admin" {
 }
 
 resource "github_branch_protection" "cert_exporter_master" {
-  branch         = github_repository.cert_exporter.default_branch
-  repository     = github_repository.cert_exporter.name
+  pattern        = github_repository.cert_exporter.default_branch
+  repository_id  = github_repository.cert_exporter.node_id
   enforce_admins = true
 
   required_status_checks {

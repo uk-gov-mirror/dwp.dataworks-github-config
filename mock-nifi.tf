@@ -26,8 +26,8 @@ resource "github_team_repository" "mock-nifi-admin" {
 }
 
 resource "github_branch_protection" "mock-nifi-master" {
-  branch         = github_repository.mock-nifi.default_branch
-  repository     = github_repository.mock-nifi.name
+  pattern        = github_repository.mock-nifi.default_branch
+  repository_id  = github_repository.mock-nifi.node_id
   enforce_admins = true
 
   required_status_checks {

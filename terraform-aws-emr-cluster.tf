@@ -26,8 +26,8 @@ resource "github_team_repository" "terraform-aws-emr-cluster-admin" {
 }
 
 resource "github_branch_protection" "terraform-aws-emr-cluster-master" {
-  branch         = github_repository.terraform-aws-emr-cluster.default_branch
-  repository     = github_repository.terraform-aws-emr-cluster.name
+  pattern        = github_repository.terraform-aws-emr-cluster.default_branch
+  repository_id  = github_repository.terraform-aws-emr-cluster.node_id
   enforce_admins = true
 
   required_status_checks {

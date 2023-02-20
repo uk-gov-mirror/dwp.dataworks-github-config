@@ -26,8 +26,8 @@ resource "github_team_repository" "kafka-producer-admin" {
 }
 
 resource "github_branch_protection" "kafka-producer-master" {
-  branch         = github_repository.kafka-producer.default_branch
-  repository     = github_repository.kafka-producer.name
+  pattern        = github_repository.kafka-producer.default_branch
+  repository_id  = github_repository.kafka-producer.node_id
   enforce_admins = true
 
   required_status_checks {

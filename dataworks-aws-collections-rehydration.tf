@@ -35,8 +35,8 @@ resource "github_team_repository" "dataworks_aws_collections_rehydration-admin" 
 }
 
 resource "github_branch_protection" "dataworks_aws_collections_rehydration_master" {
-  branch         = github_repository.dataworks_aws_collections_rehydration.default_branch
-  repository     = github_repository.dataworks_aws_collections_rehydration.name
+  pattern        = github_repository.dataworks_aws_collections_rehydration.default_branch
+  repository_id  = github_repository.dataworks_aws_collections_rehydration.node_id
   enforce_admins = false
 
   required_status_checks {

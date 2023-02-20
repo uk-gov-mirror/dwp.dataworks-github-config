@@ -31,8 +31,8 @@ resource "github_team_repository" "aws_terraform_tag_check-admin" {
 }
 
 resource "github_branch_protection" "aws_terraform_tag_check_master" {
-  branch         = github_repository.aws_terraform_tag_check.default_branch
-  repository     = github_repository.aws_terraform_tag_check.name
+  pattern        = github_repository.aws_terraform_tag_check.default_branch
+  repository_id  = github_repository.aws_terraform_tag_check.node_id
   enforce_admins = true
 
   required_status_checks {

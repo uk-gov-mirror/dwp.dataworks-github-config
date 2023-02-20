@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_behavioural_framework-admin" {
 }
 
 resource "github_branch_protection" "dataworks_behavioural_framework_master" {
-  branch         = github_repository.dataworks_behavioural_framework.default_branch
-  repository     = github_repository.dataworks_behavioural_framework.name
+  pattern        = github_repository.dataworks_behavioural_framework.default_branch
+  repository_id  = github_repository.dataworks_behavioural_framework.node_id
   enforce_admins = true
 
   required_status_checks {

@@ -26,8 +26,8 @@ resource "github_team_repository" "docker-jinja-yaml-aws-admin" {
 }
 
 resource "github_branch_protection" "docker-jinja-yaml-aws-master" {
-  branch         = github_repository.docker-jinja-yaml-aws.default_branch
-  repository     = github_repository.docker-jinja-yaml-aws.name
+  pattern        = github_repository.docker-jinja-yaml-aws.default_branch
+  repository_id  = github_repository.docker-jinja-yaml-aws.node_id
   enforce_admins = true
 
   required_status_checks {

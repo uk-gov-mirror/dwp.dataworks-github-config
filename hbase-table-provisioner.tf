@@ -31,8 +31,8 @@ resource "github_team_repository" "hbase_table_provisioner-admin" {
 }
 
 resource "github_branch_protection" "hbase_table_provisioner_master" {
-  branch         = github_repository.hbase_table_provisioner.default_branch
-  repository     = github_repository.hbase_table_provisioner.name
+  pattern        = github_repository.hbase_table_provisioner.default_branch
+  repository_id  = github_repository.hbase_table_provisioner.node_id
   enforce_admins = true
 
   required_status_checks {

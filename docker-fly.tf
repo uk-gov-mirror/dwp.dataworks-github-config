@@ -31,8 +31,8 @@ resource "github_team_repository" "fly-admin" {
 }
 
 resource "github_branch_protection" "fly_master" {
-  branch         = github_repository.fly.default_branch
-  repository     = github_repository.fly.name
+  pattern        = github_repository.fly.default_branch
+  repository_id  = github_repository.fly.node_id
   enforce_admins = true
 
   required_status_checks {

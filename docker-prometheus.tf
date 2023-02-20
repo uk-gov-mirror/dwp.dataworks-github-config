@@ -32,8 +32,8 @@ resource "github_team_repository" "docker_prometheus-admin" {
 }
 
 resource "github_branch_protection" "docker_prometheus_master" {
-  branch         = github_repository.docker_prometheus.default_branch
-  repository     = github_repository.docker_prometheus.name
+  pattern        = github_repository.docker_prometheus.default_branch
+  repository_id  = github_repository.docker_prometheus.node_id
   enforce_admins = true
 
   required_status_checks {

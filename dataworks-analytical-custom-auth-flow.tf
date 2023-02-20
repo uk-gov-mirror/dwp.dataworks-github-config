@@ -26,8 +26,8 @@ resource "github_team_repository" "dataworks-analytical-custom-auth-flow-admin" 
 }
 
 resource "github_branch_protection" "dataworks-analytical-custom-auth-flow-master" {
-  branch         = github_repository.dataworks-analytical-custom-auth-flow.default_branch
-  repository     = github_repository.dataworks-analytical-custom-auth-flow.name
+  pattern        = github_repository.dataworks-analytical-custom-auth-flow.default_branch
+  repository_id  = github_repository.dataworks-analytical-custom-auth-flow.node_id
   enforce_admins = true
 
   required_status_checks {

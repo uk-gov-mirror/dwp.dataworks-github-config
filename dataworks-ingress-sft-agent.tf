@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_ingress_sft_agent-admin" {
 }
 
 resource "github_branch_protection" "dataworks_ingress_sft_agent_master" {
-  branch         = github_repository.dataworks_ingress_sft_agent.default_branch
-  repository     = github_repository.dataworks_ingress_sft_agent.name
+  pattern        = github_repository.dataworks_ingress_sft_agent.default_branch
+  repository_id  = github_repository.dataworks_ingress_sft_agent.node_id
   enforce_admins = true
 
   required_status_checks {

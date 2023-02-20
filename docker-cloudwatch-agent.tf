@@ -31,8 +31,8 @@ resource "github_team_repository" "cloudwatch_agent-admin" {
 }
 
 resource "github_branch_protection" "cloudwatch_agent_master" {
-  branch         = github_repository.cloudwatch_agent.default_branch
-  repository     = github_repository.cloudwatch_agent.name
+  pattern        = github_repository.cloudwatch_agent.default_branch
+  repository_id  = github_repository.cloudwatch_agent.node_id
   enforce_admins = true
 
   required_status_checks {

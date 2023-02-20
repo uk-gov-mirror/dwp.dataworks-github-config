@@ -26,8 +26,8 @@ resource "github_team_repository" "github-repo-config-examples-admin" {
 }
 
 resource "github_branch_protection" "github-repo-config-examples-master" {
-  branch         = github_repository.github-repo-config-examples.default_branch
-  repository     = github_repository.github-repo-config-examples.name
+  pattern        = github_repository.github-repo-config-examples.default_branch
+  repository_id  = github_repository.github-repo-config-examples.node_id
   enforce_admins = true
 
   required_status_checks {

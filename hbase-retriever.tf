@@ -26,8 +26,8 @@ resource "github_team_repository" "hbase-retriever-admin" {
 }
 
 resource "github_branch_protection" "hbase-retriever-master" {
-  branch         = github_repository.hbase-retriever.default_branch
-  repository     = github_repository.hbase-retriever.name
+  pattern        = github_repository.hbase-retriever.default_branch
+  repository_id  = github_repository.hbase-retriever.node_id
   enforce_admins = true
 
   required_status_checks {

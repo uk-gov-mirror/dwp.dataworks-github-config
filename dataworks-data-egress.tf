@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_data_egress-admin" {
 }
 
 resource "github_branch_protection" "dataworks_data_egress_master" {
-  branch         = github_repository.dataworks_data_egress.default_branch
-  repository     = github_repository.dataworks_data_egress.name
+  pattern        = github_repository.dataworks_data_egress.default_branch
+  repository_id  = github_repository.dataworks_data_egress.node_id
   enforce_admins = true
 
   required_status_checks {

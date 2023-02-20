@@ -26,8 +26,8 @@ resource "github_team_repository" "aws-analytical-env-admin" {
 }
 
 resource "github_branch_protection" "aws-analytical-env-master" {
-  branch         = github_repository.aws-analytical-env.default_branch
-  repository     = github_repository.aws-analytical-env.name
+  pattern        = github_repository.aws-analytical-env.default_branch
+  repository_id  = github_repository.aws-analytical-env.node_id
   enforce_admins = true
 
   required_status_checks {

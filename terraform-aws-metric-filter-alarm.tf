@@ -26,8 +26,8 @@ resource "github_team_repository" "terraform-aws-metric-filter-alarm-admin" {
 }
 
 resource "github_branch_protection" "terraform-aws-metric-filter-alarm-master" {
-  branch         = github_repository.terraform-aws-metric-filter-alarm.default_branch
-  repository     = github_repository.terraform-aws-metric-filter-alarm.name
+  pattern        = github_repository.terraform-aws-metric-filter-alarm.default_branch
+  repository_id  = github_repository.terraform-aws-metric-filter-alarm.node_id
   enforce_admins = true
 
   required_status_checks {

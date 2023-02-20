@@ -26,8 +26,8 @@ resource "github_team_repository" "ami-builder-admin" {
 }
 
 resource "github_branch_protection" "ami-builder-master" {
-  branch         = github_repository.ami-builder.default_branch
-  repository     = github_repository.ami-builder.name
+  pattern        = github_repository.ami-builder.default_branch
+  repository_id  = github_repository.ami-builder.node_id
   enforce_admins = true
 
   required_status_checks {

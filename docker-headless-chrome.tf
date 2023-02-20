@@ -26,8 +26,8 @@ resource "github_team_repository" "docker-headless-chrome-admin" {
 }
 
 resource "github_branch_protection" "docker-headless-chrome-master" {
-  branch         = github_repository.docker-headless-chrome.default_branch
-  repository     = github_repository.docker-headless-chrome.name
+  pattern        = github_repository.docker-headless-chrome.default_branch
+  repository_id  = github_repository.docker-headless-chrome.node_id
   enforce_admins = true
 
   required_status_checks {

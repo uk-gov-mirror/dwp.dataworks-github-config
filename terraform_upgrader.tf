@@ -31,8 +31,8 @@ resource "github_team_repository" "terraform_upgrader-admin" {
 }
 
 resource "github_branch_protection" "terraform_upgrader_master" {
-  branch         = github_repository.terraform_upgrader.default_branch
-  repository     = github_repository.terraform_upgrader.name
+  pattern        = github_repository.terraform_upgrader.default_branch
+  repository_id  = github_repository.terraform_upgrader.node_id
   enforce_admins = true
 
   required_status_checks {

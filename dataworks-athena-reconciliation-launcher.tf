@@ -31,8 +31,8 @@ resource "github_team_repository" "dataworks_athena_reconciliation_launcher-admi
 }
 
 resource "github_branch_protection" "dataworks_athena_reconciliation_launcher_master" {
-  branch         = github_repository.dataworks_athena_reconciliation_launcher.default_branch
-  repository     = github_repository.dataworks_athena_reconciliation_launcher.name
+  pattern        = github_repository.dataworks_athena_reconciliation_launcher.default_branch
+  repository_id  = github_repository.dataworks_athena_reconciliation_launcher.node_id
   enforce_admins = false
 
   required_status_checks {

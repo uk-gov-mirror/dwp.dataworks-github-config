@@ -31,8 +31,8 @@ resource "github_team_repository" "docker_aviator-admin" {
 }
 
 resource "github_branch_protection" "docker_aviator_master" {
-  branch         = github_repository.docker_aviator.default_branch
-  repository     = github_repository.docker_aviator.name
+  pattern        = github_repository.docker_aviator.default_branch
+  repository_id  = github_repository.docker_aviator.node_id
   enforce_admins = true
 
   required_status_checks {

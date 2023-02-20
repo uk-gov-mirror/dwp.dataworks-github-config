@@ -35,8 +35,8 @@ resource "github_team_repository" "aws_uc_feature_infrastructure_admin" {
 }
 
 resource "github_branch_protection" "aws_uc_feature_infrastructure_master" {
-  branch         = github_repository.aws_uc_feature_infrastructure.default_branch
-  repository     = github_repository.aws_uc_feature_infrastructure.name
+  pattern        = github_repository.aws_uc_feature_infrastructure.default_branch
+  repository_id  = github_repository.aws_uc_feature_infrastructure.node_id
   enforce_admins = false
 
   required_status_checks {

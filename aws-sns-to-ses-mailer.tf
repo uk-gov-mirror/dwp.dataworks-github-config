@@ -26,8 +26,8 @@ resource "github_team_repository" "aws-sns-to-ses-mailer-admin" {
 }
 
 resource "github_branch_protection" "aws-sns-to-ses-mailer-master" {
-  branch         = github_repository.aws-sns-to-ses-mailer.default_branch
-  repository     = github_repository.aws-sns-to-ses-mailer.name
+  pattern        = github_repository.aws-sns-to-ses-mailer.default_branch
+  repository_id  = github_repository.aws-sns-to-ses-mailer.node_id
   enforce_admins = true
 
   required_status_checks {

@@ -26,8 +26,8 @@ resource "github_team_repository" "docker-spark-gpg-admin" {
 }
 
 resource "github_branch_protection" "docker-spark-gpg-master" {
-  branch         = github_repository.docker-spark-gpg.default_branch
-  repository     = github_repository.docker-spark-gpg.name
+  pattern        = github_repository.docker-spark-gpg.default_branch
+  repository_id  = github_repository.docker-spark-gpg.node_id
   enforce_admins = true
 
   required_status_checks {
