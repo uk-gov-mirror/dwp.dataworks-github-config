@@ -1,3 +1,6 @@
+locals {
+  terraform_aws_prowler_monitoring_pipeline_name = "terraform-aws-prowler-monitoring"
+}
 resource "github_repository" "terraform-aws-prowler-monitoring" {
   name        = "terraform-aws-prowler-monitoring"
   description = "A collection of log metric filters and alarms to satisfy Prowler Monitoring checks"
@@ -44,6 +47,21 @@ resource "github_branch_protection" "terraform-aws-prowler-monitoring-master" {
   }
 }
 
+resource "github_branch_protection" "terraform-aws-prowler-monitoring-test" {
+  repository_id  = github_repository.terraform-aws-prowler-monitoring.node_id
+  pattern        = "test"
+  enforce_admins = true
+
+  required_status_checks {
+    strict = true
+  }
+
+  required_pull_request_reviews {
+    dismiss_stale_reviews      = true
+    require_code_owner_reviews = true
+  }
+}
+
 resource "github_issue_label" "terraform-aws-prowler-monitoring" {
   for_each   = { for common_label in local.common_labels : common_label.name => common_label }
   color      = each.value.colour
@@ -67,4 +85,24 @@ resource "github_actions_secret" "terraform-aws-prowler-monitoring_snyk_token" {
   repository      = github_repository.terraform-aws-prowler-monitoring.name
   secret_name     = "SNYK_TOKEN"
   plaintext_value = var.snyk_token
+}
+
+resource "github_repository_webhook" "terraform-aws-prowler-monitoring" {
+  repository = github_repository.terraform-aws-prowler-monitoring.name
+  events     = ["push"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_prowler_monitoring_pipeline_name}/resources/${github_repository.terraform-aws-prowler-monitoring.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
+
+resource "github_repository_webhook" "terraform-aws-prowler-monitoring-pr" {
+  repository = github_repository.terraform-aws-prowler-monitoring.name
+  events     = ["pull_request"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_prowler_monitoring_pipeline_name}/resources/${github_repository.terraform-aws-prowler-monitoring.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
 }
