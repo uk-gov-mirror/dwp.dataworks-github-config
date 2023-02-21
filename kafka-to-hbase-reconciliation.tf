@@ -10,6 +10,10 @@ resource "github_repository" "kafka_to_hbase_reconciliation" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

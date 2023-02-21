@@ -10,6 +10,10 @@ resource "github_repository" "cognito-guacamole-extension" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

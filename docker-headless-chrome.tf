@@ -10,6 +10,10 @@ resource "github_repository" "docker-headless-chrome" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

@@ -11,6 +11,10 @@ resource "github_repository" "aws-analytical-dataset-generation" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

@@ -10,6 +10,10 @@ resource "github_repository" "docker_tflint" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

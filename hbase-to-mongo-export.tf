@@ -10,6 +10,10 @@ resource "github_repository" "hbase-to-mongo-export" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

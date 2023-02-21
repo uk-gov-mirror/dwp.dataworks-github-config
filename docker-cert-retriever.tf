@@ -10,6 +10,10 @@ resource "github_repository" "cert_retriever" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

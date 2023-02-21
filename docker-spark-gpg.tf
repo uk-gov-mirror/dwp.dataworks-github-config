@@ -10,6 +10,10 @@ resource "github_repository" "docker-spark-gpg" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

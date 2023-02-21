@@ -11,6 +11,10 @@ resource "github_repository" "docker-jq-curl" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

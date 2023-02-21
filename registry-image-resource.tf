@@ -10,6 +10,10 @@ resource "github_repository" "registry-image-resource" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

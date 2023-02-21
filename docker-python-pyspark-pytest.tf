@@ -10,6 +10,10 @@ resource "github_repository" "docker-python-pyspark-pytest" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

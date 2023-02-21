@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_batch_job_handler" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

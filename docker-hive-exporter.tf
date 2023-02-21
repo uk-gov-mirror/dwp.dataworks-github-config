@@ -10,6 +10,10 @@ resource "github_repository" "hive_exporter" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

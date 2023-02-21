@@ -10,6 +10,10 @@ resource "github_repository" "docker-nifi-s3" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

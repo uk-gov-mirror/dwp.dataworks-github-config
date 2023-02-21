@@ -10,6 +10,10 @@ resource "github_repository" "dataworks-open-source-policy" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

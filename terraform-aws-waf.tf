@@ -14,6 +14,10 @@ resource "github_repository" "terraform_aws_waf" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

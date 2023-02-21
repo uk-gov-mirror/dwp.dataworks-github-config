@@ -10,6 +10,10 @@ resource "github_repository" "historic_data_loader" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

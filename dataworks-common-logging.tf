@@ -10,6 +10,10 @@ resource "github_repository" "dataworks-common-logging" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

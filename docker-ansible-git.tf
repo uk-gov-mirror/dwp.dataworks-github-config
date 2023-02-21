@@ -10,6 +10,10 @@ resource "github_repository" "docker-ansible-git" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

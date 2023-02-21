@@ -10,6 +10,10 @@ resource "github_repository" "aws-analytical-env" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

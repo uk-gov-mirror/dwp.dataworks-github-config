@@ -10,6 +10,10 @@ resource "github_repository" "github-repo-config-examples" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

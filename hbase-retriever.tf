@@ -10,6 +10,10 @@ resource "github_repository" "hbase-retriever" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

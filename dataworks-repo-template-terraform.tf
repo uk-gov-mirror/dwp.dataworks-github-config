@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_repo_template_terraform" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

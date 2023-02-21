@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_data_egress" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

@@ -10,6 +10,10 @@ resource "github_repository" "cert_exporter" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

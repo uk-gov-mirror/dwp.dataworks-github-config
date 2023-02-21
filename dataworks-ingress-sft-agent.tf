@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_ingress_sft_agent" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

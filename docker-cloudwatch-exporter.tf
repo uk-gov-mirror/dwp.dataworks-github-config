@@ -10,6 +10,10 @@ resource "github_repository" "cloudwatch_exporter" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

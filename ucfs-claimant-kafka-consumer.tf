@@ -10,6 +10,10 @@ resource "github_repository" "ucfs_claimant_kafka_consumer" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

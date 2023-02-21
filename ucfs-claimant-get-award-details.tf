@@ -11,6 +11,10 @@ resource "github_repository" "ucfs-claimant-get-award-details" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

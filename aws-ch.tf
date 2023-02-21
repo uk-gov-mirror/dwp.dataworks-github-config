@@ -14,6 +14,10 @@ resource "github_repository" "aws_ch" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

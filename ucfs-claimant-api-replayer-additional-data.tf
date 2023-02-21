@@ -10,6 +10,10 @@ resource "github_repository" "ucfs_claimant_api_replayer_mismatch_handler" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

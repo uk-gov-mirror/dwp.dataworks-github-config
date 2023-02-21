@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_athena_reconciliation_launcher" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

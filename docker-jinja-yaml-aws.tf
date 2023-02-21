@@ -10,6 +10,10 @@ resource "github_repository" "docker-jinja-yaml-aws" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

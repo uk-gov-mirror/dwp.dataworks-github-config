@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_alertmanager_sns_forwarder" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

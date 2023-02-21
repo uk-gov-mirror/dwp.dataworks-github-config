@@ -10,6 +10,10 @@ resource "github_repository" "dataworks-github-config" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

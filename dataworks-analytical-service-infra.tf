@@ -10,6 +10,10 @@ resource "github_repository" "dataworks-analytical-service-infra" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

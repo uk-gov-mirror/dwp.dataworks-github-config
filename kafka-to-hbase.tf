@@ -10,6 +10,10 @@ resource "github_repository" "kafka-to-hbase" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

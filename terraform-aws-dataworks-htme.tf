@@ -10,6 +10,10 @@ resource "github_repository" "terraform-aws-dataworks-htme" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

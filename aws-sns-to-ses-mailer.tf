@@ -10,6 +10,10 @@ resource "github_repository" "aws-sns-to-ses-mailer" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

@@ -14,6 +14,10 @@ resource "github_repository" "aws_uc_feature_infrastructure" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

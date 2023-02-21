@@ -10,6 +10,10 @@ resource "github_repository" "kafka-producer" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

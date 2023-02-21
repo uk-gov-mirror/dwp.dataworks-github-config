@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_repo_template_docker" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

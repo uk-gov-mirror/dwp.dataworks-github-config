@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_hbase_export" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

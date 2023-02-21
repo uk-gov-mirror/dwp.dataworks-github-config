@@ -10,6 +10,10 @@ resource "github_repository" "docker_ecs_service_discovery" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

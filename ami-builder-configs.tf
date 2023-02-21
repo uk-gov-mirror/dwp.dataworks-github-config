@@ -20,6 +20,10 @@ resource "github_repository" "ami-builder-configs" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

@@ -14,6 +14,10 @@ resource "github_repository" "dataworks_rbac_munge_policies" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

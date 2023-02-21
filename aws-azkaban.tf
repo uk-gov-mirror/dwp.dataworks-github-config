@@ -10,6 +10,10 @@ resource "github_repository" "aws_azkaban" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

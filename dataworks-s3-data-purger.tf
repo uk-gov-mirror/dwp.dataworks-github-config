@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_s3_data_purger" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

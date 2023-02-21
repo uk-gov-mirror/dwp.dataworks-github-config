@@ -14,6 +14,10 @@ resource "github_repository" "dataworks_aws_s3_object_tagger" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

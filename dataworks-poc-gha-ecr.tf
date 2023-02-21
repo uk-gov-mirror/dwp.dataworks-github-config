@@ -10,6 +10,10 @@ resource "github_repository" "docker_poc_gha_ecr" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

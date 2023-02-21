@@ -13,6 +13,10 @@ resource "github_repository" "terraform-aws-vpc" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

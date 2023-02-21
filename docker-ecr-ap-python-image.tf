@@ -10,6 +10,10 @@ resource "github_repository" "docker_ecr_ap_python_image" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

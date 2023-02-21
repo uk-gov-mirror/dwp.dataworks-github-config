@@ -10,6 +10,10 @@ resource "github_repository" "blackbox_exporter" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

@@ -14,6 +14,10 @@ resource "github_repository" "dataworks_aws_collections_rehydration" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

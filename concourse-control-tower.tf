@@ -10,6 +10,10 @@ resource "github_repository" "concourse-control-tower" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

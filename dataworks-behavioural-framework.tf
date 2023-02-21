@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_behavioural_framework" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

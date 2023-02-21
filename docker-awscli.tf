@@ -9,6 +9,10 @@ resource "github_repository" "docker_awscli" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

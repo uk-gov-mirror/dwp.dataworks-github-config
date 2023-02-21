@@ -15,6 +15,10 @@ resource "github_repository" "aws_emr_template_repository" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

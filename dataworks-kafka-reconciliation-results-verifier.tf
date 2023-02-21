@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_kafka_reconciliation_results_verifier" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

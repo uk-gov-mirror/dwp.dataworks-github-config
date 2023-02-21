@@ -11,6 +11,10 @@ resource "github_repository" "ssm-parameter-store" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

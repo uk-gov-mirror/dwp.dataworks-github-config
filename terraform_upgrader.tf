@@ -10,6 +10,10 @@ resource "github_repository" "terraform_upgrader" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_snapshot_sender_status_checker" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

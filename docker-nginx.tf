@@ -10,6 +10,10 @@ resource "github_repository" "docker_nginx_s3" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

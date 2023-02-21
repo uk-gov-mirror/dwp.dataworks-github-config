@@ -10,6 +10,10 @@ resource "github_repository" "orchestration-service" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

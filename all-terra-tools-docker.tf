@@ -10,6 +10,10 @@ resource "github_repository" "all-terra-tools-docker" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

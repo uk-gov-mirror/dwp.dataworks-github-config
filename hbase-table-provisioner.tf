@@ -10,6 +10,10 @@ resource "github_repository" "hbase_table_provisioner" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

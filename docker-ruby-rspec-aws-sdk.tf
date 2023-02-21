@@ -10,6 +10,10 @@ resource "github_repository" "docker-ruby-rspec-aws-sdk" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

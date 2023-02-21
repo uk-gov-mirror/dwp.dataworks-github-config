@@ -10,6 +10,10 @@ resource "github_repository" "analytical_env_hive_custom_auth" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

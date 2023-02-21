@@ -10,6 +10,10 @@ resource "github_repository" "acm-pca-cert-generator" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

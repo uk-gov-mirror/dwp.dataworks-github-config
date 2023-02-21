@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_corporate_storage_coalescence" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_emr_relauncher" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

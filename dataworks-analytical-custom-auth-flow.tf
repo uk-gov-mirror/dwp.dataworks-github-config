@@ -10,6 +10,10 @@ resource "github_repository" "dataworks-analytical-custom-auth-flow" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

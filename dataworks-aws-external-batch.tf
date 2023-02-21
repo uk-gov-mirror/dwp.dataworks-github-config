@@ -14,6 +14,10 @@ resource "github_repository" "dataworks_aws_external_batch" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

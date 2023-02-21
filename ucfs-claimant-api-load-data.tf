@@ -10,6 +10,10 @@ resource "github_repository" "ucfs-claimant-api-load-data" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

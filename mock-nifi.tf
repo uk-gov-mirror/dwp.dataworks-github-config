@@ -10,6 +10,10 @@ resource "github_repository" "mock-nifi" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_audit_data_ingest" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

@@ -10,6 +10,10 @@ resource "github_repository" "corporate_data_loader" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

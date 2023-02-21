@@ -10,6 +10,10 @@ resource "github_repository" "uc-historic-data-importer" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

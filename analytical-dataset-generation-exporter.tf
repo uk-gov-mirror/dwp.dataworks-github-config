@@ -10,6 +10,10 @@ resource "github_repository" "analytical_dataset_generation_exporter" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

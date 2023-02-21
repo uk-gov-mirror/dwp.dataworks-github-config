@@ -10,6 +10,10 @@ resource "github_repository" "docker_thanos" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

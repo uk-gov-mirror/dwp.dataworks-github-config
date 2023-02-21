@@ -10,6 +10,10 @@ resource "github_repository" "cloudwatch-event-dispatcher" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

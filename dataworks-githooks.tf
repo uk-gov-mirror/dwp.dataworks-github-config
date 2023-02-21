@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_githooks" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_internet_ingress" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

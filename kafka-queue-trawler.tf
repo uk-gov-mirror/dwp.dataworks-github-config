@@ -10,6 +10,10 @@ resource "github_repository" "kafka_queue_trawler" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

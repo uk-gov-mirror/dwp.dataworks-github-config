@@ -14,6 +14,10 @@ resource "github_repository" "dataworks_metrics_infrastructure" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

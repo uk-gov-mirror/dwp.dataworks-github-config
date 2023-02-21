@@ -10,6 +10,10 @@ resource "github_repository" "hardened-guac-chrome" {
 
   lifecycle {
     prevent_destroy = false
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

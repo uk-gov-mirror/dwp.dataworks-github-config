@@ -14,6 +14,10 @@ resource "github_repository" "emr-encryption-materials-provider" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

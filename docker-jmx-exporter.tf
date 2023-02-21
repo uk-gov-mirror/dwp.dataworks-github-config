@@ -10,6 +10,10 @@ resource "github_repository" "jmx_exporter" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

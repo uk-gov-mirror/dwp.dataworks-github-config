@@ -10,6 +10,10 @@ resource "github_repository" "manage-mysql-user" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

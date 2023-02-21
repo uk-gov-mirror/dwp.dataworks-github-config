@@ -10,6 +10,10 @@ resource "github_repository" "dataworks_hardened_images" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 

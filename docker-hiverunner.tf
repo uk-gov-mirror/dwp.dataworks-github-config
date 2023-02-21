@@ -10,6 +10,10 @@ resource "github_repository" "docker_hiverunner" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 
   template {

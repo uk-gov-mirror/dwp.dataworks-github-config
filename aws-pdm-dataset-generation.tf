@@ -14,6 +14,10 @@ resource "github_repository" "aws-pdm-dataset-generation" {
 
   lifecycle {
     prevent_destroy = true
+
+    ignore_changes = [
+      branches,
+    ]
   }
 }
 
