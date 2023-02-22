@@ -1,3 +1,7 @@
+data "github_user" "automation_user" {
+  username = var.github_username
+}
+
 resource "github_team" "dataworks" {
   name    = "DataWorks"
   privacy = "closed"

@@ -38,10 +38,6 @@ resource "github_team_repository" "terraform_aws_waf-admin" {
   permission = "admin"
 }
 
-data "github_user" "automation_user" {
-  username = var.github_username
-}
-
 resource "github_branch_protection" "terraform_aws_waf_master" {
   pattern        = github_repository.terraform_aws_waf.default_branch
   repository_id  = github_repository.terraform_aws_waf.node_id
