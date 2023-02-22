@@ -38,6 +38,10 @@ resource "github_team_repository" "terraform_aws_waf-admin" {
   permission = "admin"
 }
 
+data "github_user" "automation_user" {
+  username = var.github_username
+}
+
 resource "github_branch_protection" "terraform_aws_waf_master" {
   pattern        = github_repository.terraform_aws_waf.default_branch
   repository_id  = github_repository.terraform_aws_waf.node_id
@@ -51,7 +55,7 @@ resource "github_branch_protection" "terraform_aws_waf_master" {
     dismiss_stale_reviews      = true
     require_code_owner_reviews = true
     pull_request_bypassers = [
-      "/${var.github_username}"
+      "/${data.github_user.automation_user.node_id}"
     ]
   }
 
