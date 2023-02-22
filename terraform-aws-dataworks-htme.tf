@@ -1,3 +1,6 @@
+locals {
+  terraform_aws_dataworks_htme_pipeline_name = "terraform-aws-dataworks-htme"
+}
 resource "github_repository" "terraform-aws-dataworks-htme" {
   name        = "terraform-aws-dataworks-htme"
   description = "A Terraform module to deploy the DataWorks Hbase to Mongo Export application in Amazon Web Services (AWS)."
@@ -44,6 +47,20 @@ resource "github_branch_protection" "terraform-aws-dataworks-htme-master" {
   }
 }
 
+resource "github_branch_protection" "terraform-aws-dataworks-htme-test" {
+  repository_id  = github_repository.terraform-aws-dataworks-htme.node_id
+  pattern        = "test"
+  enforce_admins = true
+
+  required_status_checks {
+    strict = true
+  }
+
+  required_pull_request_reviews {
+    dismiss_stale_reviews      = true
+    require_code_owner_reviews = true
+  }
+}
 resource "github_issue_label" "terraform-aws-dataworks-htme" {
   for_each   = { for common_label in local.common_labels : common_label.name => common_label }
   color      = each.value.colour
@@ -51,3 +68,23 @@ resource "github_issue_label" "terraform-aws-dataworks-htme" {
   repository = github_repository.terraform-aws-dataworks-htme.name
 }
 
+
+resource "github_repository_webhook" "terraform-aws-dataworks-htme" {
+  repository = github_repository.terraform-aws-dataworks-htme.name
+  events     = ["push"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_dataworks_htme_pipeline_name}/resources/${github_repository.terraform-aws-dataworks-htme.name}/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
+
+resource "github_repository_webhook" "terraform-aws-dataworks-htme-pr" {
+  repository = github_repository.terraform-aws-dataworks-htme.name
+  events     = ["pull_request"]
+
+  configuration {
+    url          = "https://${var.aws_concourse_domain_name}/api/v1/teams/${var.aws_concourse_team}/pipelines/${local.terraform_aws_dataworks_htme_pipeline_name}/resources/${github_repository.terraform-aws-dataworks-htme.name}-pr/check/webhook?webhook_token=${var.github_webhook_token}"
+    content_type = "form"
+  }
+}
