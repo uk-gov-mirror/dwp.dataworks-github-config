@@ -31,7 +31,7 @@ resource "github_team_repository" "docker-ansible-pass-gpg-admin" {
 
 resource "github_branch_protection" "docker-ansible-pass-gpg-master" {
   pattern        = github_repository.docker-ansible-pass-gpg.default_branch
-  repository_id     = github_repository.docker-ansible-pass-gpg.node_id
+  repository_id  = github_repository.docker-ansible-pass-gpg.node_id
   enforce_admins = true
 
   required_status_checks {

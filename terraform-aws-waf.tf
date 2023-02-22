@@ -50,7 +50,11 @@ resource "github_branch_protection" "terraform_aws_waf_master" {
   required_pull_request_reviews {
     dismiss_stale_reviews      = true
     require_code_owner_reviews = true
+    pull_request_bypassers = [
+      "/${var.github_username}"
+    ]
   }
+
 }
 
 resource "github_branch_protection" "terraform-aws-waf-test" {
