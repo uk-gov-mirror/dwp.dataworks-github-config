@@ -55,7 +55,7 @@ resource "github_branch_protection" "terraform_aws_waf_master" {
     dismiss_stale_reviews      = true
     require_code_owner_reviews = true
     pull_request_bypassers = [
-      "/${data.github_user.automation_user.node_id}"
+      data.github_user.automation_user.node_id
     ]
   }
 
