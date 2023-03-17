@@ -62,6 +62,9 @@ resource "github_branch_protection" "terraform-aws-dataworks-htme-test" {
   required_pull_request_reviews {
     dismiss_stale_reviews      = true
     require_code_owner_reviews = true
+    pull_request_bypassers = [
+      data.github_user.automation_user.node_id
+    ]
   }
 }
 resource "github_issue_label" "terraform-aws-dataworks-htme" {
