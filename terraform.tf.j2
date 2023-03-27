@@ -12,7 +12,7 @@ terraform {
 
   required_providers {
     aws = {
-      version = "~> 4.53.0"
+      version = "4.53.0"
     }
 
     github = {
@@ -58,7 +58,7 @@ provider "aws" {
   assume_role {
     role_arn = "arn:aws:iam::${lookup(local.account, local.environment)}:role/${var.assume_role}"
   }
-  
+
   default_tags {
     tags = {
       Application      = "DataWorks"                              # As per our definition on ServiceNow
