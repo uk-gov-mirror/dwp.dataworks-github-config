@@ -11,10 +11,6 @@ terraform {
   }
 
   required_providers {
-    aws = {
-      version = "~> 3.1"
-    }
-
     github = {
       version = "~> 4.24.0"
     }
@@ -37,12 +33,4 @@ variable "assume_role" {
 
 variable "region" {
   default = "eu-west-2"
-}
-
-provider "aws" {
-  region  = var.region
-
-  assume_role {
-    role_arn = "arn:aws:iam::${lookup(local.account, local.environment)}:role/${var.assume_role}"
-  }
 }
